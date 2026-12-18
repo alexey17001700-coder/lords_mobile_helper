@@ -206,7 +206,11 @@
     background: linear-gradient(180deg, rgba(38,34,62,.90), rgba(16,14,30,.94));
     padding: 15px; margin-bottom: 13px;
     box-shadow: 0 6px 18px rgba(0,0,0,.55);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
   }
+  .box:hover { transform: translateY(-2px); border-color: rgba(224,182,74,.75); box-shadow: 0 12px 30px rgba(0,0,0,.62), 0 0 22px rgba(224,182,74,.16); }
+  .box.gold:hover { box-shadow: 0 0 32px rgba(224,182,74,.38), 0 12px 30px rgba(0,0,0,.62); }
+  .box.warn:hover { border-color: #d05a5a; box-shadow: 0 0 26px rgba(200,60,60,.34), 0 12px 30px rgba(0,0,0,.62); }
   .box.gold {
     border-color: #c9a227;
     background-image:
