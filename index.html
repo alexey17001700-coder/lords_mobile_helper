@@ -253,6 +253,38 @@
     background: linear-gradient(180deg, rgba(42,37,68,.92), rgba(23,20,44,.92));
   }
   .back:hover { color: #f0c14b; border-color: #c9a227; }
+
+  /* ===== ШАГИ ВИЗАРДА ===== */
+  .step { display: none; }
+  .step.on { display: block; }
+  .stepbar { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+  .stepbar div {
+    font-size: 10px; letter-spacing: 1px; padding: 7px 13px; border-radius: 999px;
+    border: 1px solid rgba(107,86,32,.7); color: #8d7f5c;
+    background: rgba(20,18,40,.75); cursor: pointer; transition: .15s;
+  }
+  .stepbar div.on { color: #2a1a05; background: linear-gradient(180deg,#ffe9a8,#c9962a); border-color: #ffe9a8; font-weight: bold; }
+  .stepbar div.done { color: #f0c14b; border-color: #c9a227; }
+  .nav { display: flex; gap: 10px; margin-top: 12px; }
+  .nav button {
+    flex: 1; padding: 15px; font-family: 'Cinzel', Georgia, serif;
+    font-size: 13px; font-weight: 800; letter-spacing: 1.5px;
+    border-radius: 999px; cursor: pointer; border: 2px solid #6b4c0a;
+  }
+  .nav .next { background: linear-gradient(180deg,#ffe9a8,#f0c14b 40%,#b07d18); color: #2a1a05; box-shadow: 0 5px 0 #5a3f08; }
+  .nav .prev { background: linear-gradient(180deg, rgba(42,37,68,.92), rgba(23,20,44,.92)); color: #c3b184; border-color: rgba(107,86,32,.9); }
+  .nav button:active { transform: translateY(3px); box-shadow: 0 2px 0 #5a3f08; }
+
+  /* ===== КАРТОЧКИ ТАЛАНТОВ ===== */
+  .tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px,1fr)); gap: 8px; margin-top: 8px; }
+  .tcard {
+    border-radius: 14px; border: 1px solid rgba(107,86,32,.9); cursor: pointer;
+    background: linear-gradient(180deg, rgba(42,37,68,.92), rgba(20,18,40,.92));
+    padding: 10px; font-size: 10px; color: #a99a72; letter-spacing: .4px; transition: .15s;
+  }
+  .tcard b { display: block; font-size: 12px; color: #c3b184; margin-bottom: 3px; }
+  .tcard.on { border-color: #ffe9a8; background: linear-gradient(180deg, rgba(224,182,74,.22), rgba(60,48,20,.55)); color: #f0c14b; box-shadow: 0 0 14px rgba(240,193,75,.40); }
+  .tcard.on b { color: #fff3c4; }
 </style>
 </head>
 <body>
