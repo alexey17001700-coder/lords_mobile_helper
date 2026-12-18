@@ -1078,7 +1078,8 @@ $('btnGo').onclick = () => {
     counterBonus: (parseInt($('counterBonus').value) || 150) / 100,
     task: $('task').value,
     leader: $('leader').value,
-    mtype: $('mtype').value,
+    monster: $('monster').value,
+    mlv: parseInt($('mlv').value) || 1,
     nestLv: parseInt($('nestLv').value) || 1,
     talents: Object.keys(talents).filter(k => talents[k])
   };
