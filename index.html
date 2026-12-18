@@ -1199,7 +1199,11 @@ function ratioBlock(p) {
     : p.main;
   const n = TROOP[need];
   const other = ['infantry', 'ranged', 'cavalry'].filter(x => x !== need);
+  const cc = countCheck(p, need);
   let h = `<div class="box"><h3>⚖️ Соотношение войск на поход</h3><ul>`;
+  if (cc.size) {
+    h += `<li>Натренировано ${n.icon} ${n.name.toLowerCase()}: <b>${cc.cnt.toLocaleString('ru')}</b> из ${cc.size.toLocaleString('ru')} (${cc.share}%)${cc.enough ? ' — хватает ✅' : ' — ⚠️ мало, дотренируй'}.</li>`;
+  }
   if (p.task === 'darknest') {
     h += `<li>Основной тип — <b>${n.icon} ${n.name}</b> — бери <b>максимум</b>, сколько влезет в ралли. Потери в гнезде 1% — терять нечего. <span class="tag nw">⚠️ логика</span></li>`;
     h += `<li>Буфер: <b>5–10 войск</b> другого типа вперёд (${TROOP[other[0]].icon} или ${TROOP[other[1]].icon}) — враг ударит по ним первым. <span class="tag ok">✅ вики</span></li>`;
