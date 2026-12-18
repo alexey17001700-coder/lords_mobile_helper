@@ -757,6 +757,36 @@ function tough(type, p) {
   return tierMult * gearDef * (1 + defPct / 100) * (1 + hpPct / 100);
 }
 
+// --- Подбор героев из тех, что есть у игрока ---
+function pickHeroes(needType) {
+  const owned = ALL_HEROES.filter(h => heroes[h]);
+  const tOf = h => (HERO_DATA[h] || { t: 'army' }).t;
+  const exact = owned.filter(h => tOf(h) === needType);
+  const army  = owned.filter(h => tOf(h) === 'army');
+  const other = owned.filter(h => tOf(h) !== needType && tOf(h) !== 'army' && tOf(h) !== 'siege');
+  return {
+    owned: owned, exact: exact, army: army, other: other,
+    best: exact.concat(army).slice(0, 5),
+    alt: other.slice(0, 5)
+  };
+}
+
+// --- Подбор фамильяров из тех, что есть у игрока ---
+function pickFamiliars(needType, enemyType) {
+  const owned = FAMILIARS.filter(f => fams[f.n]);
+  const d = f => FAM_DATA[f.n] || { t: 'army', e: 'dmg' };
+  const names = list => list.map(f => f.n).join(', ');
+  return {
+    owned: owned,
+    boost:   { list: owned.filter(f => d(f).t === needType && d(f).e === 'atk'),    txt: names },
+    boost2:  { list: owned.filter(f => d(f).t === needType && ['hp','def','shield'].indexOf(d(f).e) >= 0), txt: names },
+    armyAtk: { list: owned.filter(f => d(f).t === 'army' && d(f).e === 'atk'),      txt: names },
+    debuff:  { list: owned.filter(f => d(f).t === enemyType && d(f).e === 'debuff'), txt: names },
+    armyDeb: { list: owned.filter(f => d(f).t === 'army' && d(f).e === 'debuff'),   txt: names },
+    dmg:     { list: owned.filter(f => ['dmg','stun'].indexOf(d(f).e) >= 0),        txt: names }
+  };
+}
+
 function calcTable(p) {
   const rows = ['infantry', 'ranged', 'cavalry'].map(t => ({
     t: t, name: TROOP[t].name, icon: TROOP[t].icon,
