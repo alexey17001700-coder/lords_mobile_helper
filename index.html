@@ -709,6 +709,103 @@ const MONSTER_HEROES = {
   }
 };
 
+// ===== МОНСТРЫ: составы по уровням (✅ вики, страницы монстров) =====
+// c: 'INT' — нужны магические герои (монстр силён против High PDEF)
+//    'AGI' — нужны физические герои (монстр силён против High MDEF)
+// f — free-состав, p — paid-состав. Ключи: '3' или '1-4' (диапазон уровней).
+const MONSTER_DB = {
+'Arctic Flipper':{dt:'Physical',sa:'High PDEF',c:'INT',
+ f:{'1-2':"Snow Queen, Incinerator, Bombin' Goblin, Elementalist, Sage of Storms",'3':"Prima Donna, Incinerator, Bombin' Goblin, Elementalist, Sage of Storms",'4-5':'Child of Light, Prima Donna, Incinerator, Elementalist, Sage of Storms'},
+ p:{'1-3':'Storm Fox, Petite Devil, Elementalist, Incinerator, Dream Witch','4-5':'Necroduke, Storm Fox, Petite Devil, Incinerator, Dark Magister'}},
+'Blackwing':{dt:'Magic',sa:'High MDEF',c:'AGI',
+ f:{'1-4':'Black Crow, Demon Slayer, Scarlet Bolt, Tracker, Trickster','5':'Black Crow, Demon Slayer, Death Knight, Prima Donna, Death Archer'},
+ p:{'1-3':'Black Crow, Demon Slayer, Femme Fatale, Scarlet Bolt, Tracker','4':'Black Crow, Demon Slayer, Femme Fatale, Rose Knight, Death Archer','5':'Black Crow, Demon Slayer, Steambot, Lore Weaver, Ethereal Guide'}},
+'Bon Appeti':{dt:'Physical and Magic',sa:'High MDEF',c:'AGI',
+ f:{'1-4':'Black Crow, Demon Slayer, Scarlet Bolt, Tracker, Shade','5':'Black Crow, Demon Slayer, Scarlet Bolt, Death Knight, Trickster'},
+ p:{'1-4':'Black Crow, Demon Slayer, Femme Fatale, Scarlet Bolt, Tracker','5':'Black Crow, Demon Slayer, Vengeful Centaur, Scarlet Bolt, Mastercook'}},
+'Cottageroar':{dt:'Magic',sa:'High MDEF',c:'AGI',
+ f:{'1-2':'Black Crow, Shade, Demon Slayer, Tracker, Scarlet Bolt','3-4':'Black Crow, Tracker, Demon Slayer, Trickster, Scarlet Bolt','5':'Black Crow, Death Knight, Demon Slayer, Boommeister, Scarlet Bolt'},
+ p:{}},
+'Frostwing':{dt:'Physical',sa:'Physical and Magic',c:'AGI',
+ f:{'1-4':'Black Crow, Demon Slayer, Scarlet Bolt, Tracker, Trickster','5':'Black Crow, Demon Slayer, Scarlet Bolt, Death Archer, Trickster'},
+ p:{'1-5':'Black Crow, Demon Slayer, Femme Fatale, Scarlet Bolt, Death Archer'}},
+'Gargantua':{dt:'Physical',sa:'High PDEF',c:'INT',
+ f:{'1-3':"Incinerator, Sea Squire, Sage of Storms, Bombin' Goblin, Snow Queen",'4-5':'Child of Light, Incinerator, Elementalist, Snow Queen, Prima Donna'},
+ p:{'1-3':"Incinerator, Elementalist, Petite Devil, Dream Witch, Bombin' Goblin",'4':'Child of Light, Incinerator, Elementalist, Petite Devil, Dream Witch','5':'Child of Light, Lore Weaver, Elementalist, Petite Devil, Dream Witch'}},
+'Gawrilla':{dt:'Physical',sa:'High PDEF',c:'INT',
+ f:{'1-2':"Incinerator, Bombin' Goblin, Elementalist, Snow Queen, Sage of Storms",'3':"Prima Donna, Incinerator, Bombin' Goblin, Elementalist, Sage of Storms",'4-5':'Child of Light, Prima Donna, Incinerator, Elementalist, Sage of Storms'},
+ p:{'1':'Incinerator, Elementalist, Storm Fox, Petite Devil, Twilight Priestess','2':'Elementalist, Storm Fox, Twilight Priestess, Petite Devil, Incinerator','3-5':'Storm Fox, Twilight Priestess, Petite Devil, Dream Witch, Witch Doll'}},
+'Grim Reaper':{dt:'Magic',sa:'High MDEF',c:'AGI',
+ f:{'1-3':'Trickster, Scarlet Bolt, Demon Slayer, Tracker, Black Crow','4':'Trickster, Demon Slayer, Death Knight, Scarlet Bolt, Black Crow','5':'Black Crow, Demon Slayer, Death Knight, Prima Donna, Death Archer'},
+ p:{'1-3':'Black Crow, Scarlet Bolt, Demon Slayer, Femme Fatale, Death Archer','4':'Ethereal Guide, Demon Slayer, Vengeful Centaur, Femme Fatale, Black Crow'}},
+'Gryphon':{dt:'Magic',sa:'Physical and Magic',c:'AGI',
+ f:{'1-5':'Black Crow, Demon Slayer, Scarlet Bolt, Tracker, Incinerator'},
+ p:{'1-3':'Black Crow, Demon Slayer, Scarlet Bolt, Tracker, Femme Fatale','4':'Black Crow, Demon Slayer, Scarlet Bolt, Grove Guardian, Femme Fatale','5':'Black Crow, Demon Slayer, Scarlet Bolt, Mastercook, Femme Fatale'}},
+'Hardrox':{dt:'Physical and Magic',sa:'High PDEF',c:'INT',
+ f:{'1-3':"Sage of Storms, Incinerator, Elementalist, Snow Queen, Bombin' Goblin",'4':"Prima Donna, Incinerator, Elementalist, Snow Queen, Bombin' Goblin",'5':'Prima Donna, Incinerator, Elementalist, Snow Queen, Child of Light'},
+ p:{'1-4':'Twilight Priestess, Incinerator, Elementalist, Petite Devil, Dream Witch','5':'Twilight Priestess, Incinerator, Storm Fox, Petite Devil, Dream Witch'}},
+'Hell Drider':{dt:'Physical',sa:'Physical and Magic',c:'AGI',
+ f:{'1-3':'Black Crow, Demon Slayer, Scarlet Bolt, Tracker, Trickster','4':'Black Crow, Demon Slayer, Scarlet Bolt, Death Archer, Trickster','5':'Black Crow, Demon Slayer, Death Knight, Death Archer, Tracker'},
+ p:{'1-3':'Black Crow, Demon Slayer, Femme Fatale, Scarlet Bolt, Tracker','4':'Black Crow, Demon Slayer, Femme Fatale, Scarlet Bolt, Death Archer','5':'Black Crow, Grove Guardian, Vengeful Centaur, Scarlet Bolt, Death Archer'}},
+'Hootclaw':{dt:'Physical',sa:'High PDEF',c:'INT',
+ f:{'1-2':"Sage of Storms, Incinerator, Elementalist, Snow Queen, Bombin' Goblin",'3-4':"Prima Donna, Incinerator, Elementalist, Snow Queen, Bombin' Goblin",'5':'Prima Donna, Incinerator, Elementalist, Snow Queen, Child of Light'},
+ p:{'1-3':'Storm Fox, Incinerator, Elementalist, Petite Devil, Twilight Priestess','4-5':'The Big Guy, Incinerator, Elementalist, Petite Devil, Storm Fox'}},
+'Jade Wyrm':{dt:'Physical',sa:'High PDEF',c:'INT',
+ f:{'1-3':"Sage of Storms, Incinerator, Elementalist, Snow Queen, Bombin' Goblin",'4':"Sage of Storms, Incinerator, Elementalist, Prima Donna, Bombin' Goblin",'5':'Sage of Storms, Incinerator, Elementalist, Prima Donna, Child of Light'},
+ p:{'1-4':'Storm Fox, Incinerator, Elementalist, Petite Devil, Dream Witch','5':'Vengeful Centaur, Incinerator, Elementalist, Petite Devil, Dream Witch'}},
+'Mecha Trojan':{dt:'Physical',sa:'High PDEF',c:'INT',
+ f:{'1-3':"Sage of Storms, Incinerator, Elementalist, Snow Queen, Bombin' Goblin",'4':'Sage of Storms, Incinerator, Elementalist, Child of Light, Bombin\' Goblin','5':'Sage of Storms, Incinerator, Elementalist, Child of Light, Prima Donna'},
+ p:{'1-5':'Storm Fox, Incinerator, Elementalist, Petite Devil, Dream Witch'}},
+'Mega Maggot':{dt:'Physical',sa:'High PDEF',c:'INT',
+ f:{'1-3':"Sage of Storms, Incinerator, Elementalist, Snow Queen, Bombin' Goblin",'4':"Sage of Storms, Incinerator, Elementalist, Prima Donna, Bombin' Goblin",'5':'Sage of Storms, Incinerator, Elementalist, Prima Donna, Child of Light'},
+ p:{'1-3':'Storm Fox, Incinerator, Elementalist, Petite Devil, Dream Witch','4':'Twilight Priestess, Incinerator, Elementalist, Petite Devil, Dream Witch','5':'Vengeful Centaur, Incinerator, Elementalist, Petite Devil, Dream Witch'}},
+'Necrosis':{dt:'Physical',sa:'High PDEF',c:'INT',
+ f:{'1-2':"Bombin' Goblin, Sage of Storms, Incinerator, Elementalist, Snow Queen",'3':"Sage of Storms, Incinerator, Elementalist, Prima Donna, Bombin' Goblin",'4':"Incinerator, Elementalist, Bombin' Goblin, Prima Donna, Child of Light",'5':'Sage of Storms, Incinerator, Elementalist, Prima Donna, Child of Light'},
+ p:{'1-2':'Storm Fox, Incinerator, Elementalist, Petite Devil, Dream Witch','3-5':'Twilight Priestess, Storm Fox, Petite Devil, Incinerator, Elementalist'}},
+'Noceros':{dt:'Physical',sa:'High PDEF',c:'INT',
+ f:{'1-3':"Sage of Storms, Incinerator, Elementalist, Snow Queen, Bombin' Goblin",'4':"Sage of Storms, Incinerator, Elementalist, Prima Donna, Bombin' Goblin",'5':'Sage of Storms, Incinerator, Elementalist, Prima Donna, Child of Light'},
+ p:{'1-3':'Witch Doll, Incinerator, Elementalist, Petite Devil, Dream Witch','4':'Twilight Priestess, Incinerator, Elementalist, Petite Devil, Dream Witch','5':'Vengeful Centaur, Incinerator, Elementalist, Petite Devil, Dream Witch'}},
+'Queen Bee':{dt:'Magic',sa:'High MDEF',c:'AGI',
+ f:{'1-4':'Black Crow, Demon Slayer, Scarlet Bolt, Tracker, Trickster','5':'Black Crow, Demon Slayer, Scarlet Bolt, Death Archer, Trickster'},
+ p:{'1-4':'Black Crow, Demon Slayer, Femme Fatale, Scarlet Bolt, Tracker','5':'Black Crow, Demon Slayer, Femme Fatale, Scarlet Bolt, Ethereal Guide'}},
+'Saberfang':{dt:'Physical',sa:'High PDEF',c:'INT',
+ f:{'1-3':"Bombin' Goblin, Incinerator, Elementalist, Snow Queen, Prima Donna",'4-5':"Sage of Storms, Incinerator, Elementalist, Prima Donna, Bombin' Goblin"},
+ p:{'1-5':'Storm Fox, Incinerator, Elementalist, Petite Devil, Dream Witch'}},
+'Serpent Gladiator':{dt:'Physical',sa:'High PDEF',c:'INT',
+ f:{'1-5':"Incinerator, Elementalist, Snow Queen, Bombin' Goblin, Sage of Storms"},
+ p:{'1-5':'Storm Fox, Incinerator, Elementalist, Petite Devil, Dream Witch'}},
+'Snow Beast':{dt:'Magic',sa:'High MDEF',c:'AGI',
+ f:{'1-4':'Black Crow, Demon Slayer, Scarlet Bolt, Tracker, Trickster','5':'Black Crow, Demon Slayer, Scarlet Bolt, Death Archer, Trickster'},
+ p:{'1-5':'Black Crow, Demon Slayer, Femme Fatale, Scarlet Bolt, Grove Guardian'}},
+'Terrorthorn':{dt:'Magic',sa:'High MDEF',c:'AGI',
+ f:{'1-3':'Black Crow, Demon Slayer, Scarlet Bolt, Tracker, Shade','4':'Black Crow, Demon Slayer, Scarlet Bolt, Death Archer, Shade','5':'Black Crow, Demon Slayer, Scarlet Bolt, Trickster, Shade'},
+ p:{'1-5':'Black Crow, Demon Slayer, Femme Fatale, Scarlet Bolt, Shade'}},
+'Tidal Titan':{dt:'Physical',sa:'High PDEF',c:'INT',
+ f:{'1-3':"Sage of Storms, Incinerator, Elementalist, Snow Queen, Bombin' Goblin",'4-5':'Child of Light, Incinerator, Elementalist, Snow Queen, Prima Donna'},
+ p:{'1-5':'Storm Fox, Incinerator, Elementalist, Petite Devil, Dream Witch'}},
+'Voodoo Shaman':{dt:'Magic',sa:'High MDEF',c:'AGI',
+ f:{'1-4':'Black Crow, Demon Slayer, Death Archer, Tracker, Trickster','5':'Black Crow, Demon Slayer, Rose Knight, Tracker, Trickster'},
+ p:{'1-5':'Black Crow, Demon Slayer, Mastercook, Ethereal Guide, Rose Knight'}}
+};
+
+// Класс героя (⚠️ выведено из составов на вики: кто стоит в INT-составах / AGI-составах)
+const HERO_CLASS = {
+ 'Snow Queen':'INT','Incinerator':'INT',"Bombin' Goblin":'INT','Elementalist':'INT','Sage of Storms':'INT','Prima Donna':'INT','Child of Light':'INT','Sea Squire':'INT','Petite Devil':'INT','Dream Witch':'INT','Storm Fox':'INT','Twilight Priestess':'INT','Witch Doll':'INT','Necroduke':'INT','Dark Magister':'INT','Lore Weaver':'INT','The Big Guy':'INT',
+ 'Black Crow':'AGI','Demon Slayer':'AGI','Scarlet Bolt':'AGI','Tracker':'AGI','Trickster':'AGI','Death Archer':'AGI','Death Knight':'AGI','Shade':'AGI','Femme Fatale':'AGI','Rose Knight':'AGI','Steambot':'AGI','Ethereal Guide':'AGI','Vengeful Centaur':'AGI','Mastercook':'AGI','Grove Guardian':'AGI','Boommeister':'AGI'
+};
+
+// Достать состав под уровень (ключ '3' или '1-4')
+function mline(obj, lv) {
+  if (!obj) return '';
+  for (const k in obj) {
+    if (k.indexOf('-') > 0) {
+      const a = parseInt(k.split('-')[0]), b = parseInt(k.split('-')[1]);
+      if (lv >= a && lv <= b) return obj[k];
+    } else if (parseInt(k) === lv) return obj[k];
+  }
+  return '';
+}
+
 // Колизей (08_КОЛИЗЕЙ.md)
 const COLOSSEUM = {
   defense: ['Rose Knight', 'Prima Donna', 'Tracker', 'Death Knight', 'Demon Slayer'],
