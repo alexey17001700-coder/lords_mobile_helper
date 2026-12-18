@@ -966,9 +966,17 @@ function build(p) {
 
     const mine = m.free.filter(x => heroes[x]).concat(m.paid.filter(x => heroes[x]));
     if (mine.length) {
-      h += `<div class="box"><h3>🦸 Твои герои под эту охоту</h3>${portraits(mine)}</div>`;
+      h += `<div class="box gold"><h3>🦸 Твой отряд на эту охоту</h3>
+      <div class="big">${mine.length >= 5 ? '✅ 5 героев — полный отряд' : '⚠️ Только ' + mine.length + ' из 5'}</div>
+      ${portraits(mine.slice(0, 5))}`;
+      if (mine.length < 5) {
+        const rest = ALL_HEROES.filter(x => heroes[x] && mine.indexOf(x) < 0).slice(0, 5 - mine.length);
+        h += `<ul><li>⚠️ Нужно <b>5 героев</b>. Из твоих подойдут как замена:</li></ul>`;
+        h += rest.length ? portraits(rest) : `<ul><li>Больше героев не отмечено — добавь на первом экране.</li></ul>`;
+      }
+      h += `</div>`;
     } else {
-      h += `<div class="box warn"><h3>⚠️ Герои не отмечены</h3><ul><li>Отметь на первом экране, какие герои у тебя есть — покажу твой отряд.</li></ul></div>`;
+      h += `<div class="box warn"><h3>⚠️ Герои не отмечены</h3><ul><li>Отметь на первом экране, какие герои у тебя есть — подберу отряд из 5.</li></ul></div>`;
     }
 
     h += `<div class="box"><h3>🦸 Полный список под ${m.label}</h3>`;
