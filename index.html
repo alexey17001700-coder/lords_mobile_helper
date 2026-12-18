@@ -585,10 +585,14 @@ $('btnBack').onclick = () => {
 // Бонус фамильяров (⚠️ оценка)
 function famBonus() {
   let b = { atk: 0, def: 0, hp: 0, army: 0 };
-  if (fams.atk)  b.atk  += 15;
-  if (fams.def)  b.def  += 15;
-  if (fams.hp)   b.hp   += 15;
-  if (fams.army) b.army += 10;
+  FAMILIARS.forEach(f => {
+    if (!fams[f.n] || !f.b) return;
+    b[f.b] += (f.b === 'army' ? 5 : 8);
+  });
+  b.atk  = Math.min(b.atk, 30);
+  b.def  = Math.min(b.def, 30);
+  b.hp   = Math.min(b.hp, 30);
+  b.army = Math.min(b.army, 15);
   return b;
 }
 
