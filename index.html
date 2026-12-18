@@ -300,6 +300,45 @@
   .tcard b { display: block; font-size: 12px; color: #c3b184; margin-bottom: 3px; }
   .tcard.on { border-color: #ffe9a8; background: linear-gradient(180deg, rgba(224,182,74,.22), rgba(60,48,20,.55)); color: #f0c14b; box-shadow: 0 0 14px rgba(240,193,75,.40); }
   .tcard.on b { color: #fff3c4; }
+
+  /* ===== ОБНОВЛЕНИЕ ДИЗАЙНА: анимации и полировка ===== */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes glowPulse { 0%,100% { filter: drop-shadow(0 2px 0 #2a1a05) drop-shadow(0 0 14px rgba(240,193,75,.45)); } 50% { filter: drop-shadow(0 2px 0 #2a1a05) drop-shadow(0 0 24px rgba(240,193,75,.75)); } }
+  .step.on { animation: fadeUp .35s ease both; }
+  .box { animation: fadeUp .3s ease both; }
+  .panel { transition: box-shadow .25s ease, border-color .25s ease; }
+  .panel:hover { border-color: rgba(224,182,74,.65); box-shadow: 0 10px 30px rgba(0,0,0,.65), 0 0 30px rgba(224,182,74,.14) inset; }
+  .hero-head { animation: fadeUp .4s ease both; }
+  h1 { animation: glowPulse 3.5s ease-in-out infinite; }
+
+  /* легенда групп */
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 2px 0 8px; font-size: 10px; letter-spacing: .5px; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .legend .l-event i { background: #a86ef0; box-shadow: 0 0 8px #a86ef0; }
+  .legend .l-free  i { background: #5abe6e; box-shadow: 0 0 8px #5abe6e; }
+  .legend .l-paid  i { background: #e0b64a; box-shadow: 0 0 8px #e0b64a; }
+  .legend .l-fam   i { background: #5aaadc; box-shadow: 0 0 8px #5aaadc; }
+  .legend span { color: #a99a72; }
+
+  /* скроллбар */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: rgba(12,10,24,.9); }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#c9962a,#7a5a12); border-radius: 999px; border: 2px solid rgba(12,10,24,.9); }
+  ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg,#ffe9a8,#c9962a); }
+
+  /* hover-состояния */
+  button.go:hover, .nav .next:hover { filter: brightness(1.08); }
+  .chip:hover { border-color: #c9a227; color: #f0c14b; }
+  .back:hover { background: linear-gradient(180deg, rgba(60,52,96,.95), rgba(33,29,62,.95)); }
+
+  /* мобильная адаптация */
+  @media (max-width: 480px) {
+    h1 { font-size: 20px; letter-spacing: 2px; }
+    .hero-grid { grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 7px; }
+    .hcard img, .noimg { height: 64px; }
+    .panel { padding: 14px; border-radius: 17px; }
+    .stepbar div { font-size: 9px; padding: 6px 9px; }
+  }
 </style>
 </head>
 <body>
