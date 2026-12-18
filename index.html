@@ -268,14 +268,18 @@
   /* ===== ШАГИ ВИЗАРДА ===== */
   .step { display: none; }
   .step.on { display: block; }
-  .stepbar { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+  .stepbar { display: flex; gap: 6px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
   .stepbar div {
-    font-size: 10px; letter-spacing: 1px; padding: 7px 13px; border-radius: 999px;
+    font-size: 10px; letter-spacing: 1px; padding: 8px 14px; border-radius: 999px;
     border: 1px solid rgba(107,86,32,.7); color: #8d7f5c;
-    background: rgba(20,18,40,.75); cursor: pointer; transition: .15s;
+    background: rgba(20,18,40,.75); cursor: pointer; transition: .2s;
   }
-  .stepbar div.on { color: #2a1a05; background: linear-gradient(180deg,#ffe9a8,#c9962a); border-color: #ffe9a8; font-weight: bold; }
-  .stepbar div.done { color: #f0c14b; border-color: #c9a227; }
+  .stepbar div:hover { color: #f0c14b; border-color: #c9a227; }
+  .stepbar div.on {
+    color: #2a1a05; background: linear-gradient(180deg,#ffe9a8,#c9962a); border-color: #ffe9a8;
+    font-weight: bold; box-shadow: 0 0 18px rgba(240,193,75,.55); transform: scale(1.05);
+  }
+  .stepbar div.done { color: #f0c14b; border-color: #c9a227; background: rgba(224,182,74,.12); }
   .nav { display: flex; gap: 10px; margin-top: 12px; }
   .nav button {
     flex: 1; padding: 15px; font-family: 'Cinzel', Georgia, serif;
