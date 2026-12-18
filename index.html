@@ -1005,9 +1005,29 @@ function build(p) {
       <div class="big">⚔️ Подбирай под Созвездие недели</div>
       <ul><li>Созвездия меняются <b>каждую неделю</b> и дают бусты определённым героям. Кнопка <b>Constellations</b> показывает текущее и следующее.</li></ul></div>`;
 
-      h += `<div class="box"><h3>🛡 Defense Formation (когда бьют тебя)</h3>${portraits(COLOSSEUM.defense)}</div>`;
-      h += `<div class="box"><h3>⚔️ Offense Formation (когда бьёшь ты)</h3>${portraits(COLOSSEUM.offense)}
-      <ul><li>Можно менять <b>перед каждым боем</b>.</li></ul></div>`;
+      const own = ALL_HEROES.filter(x => heroes[x]);
+      const dF = { have: COLOSSEUM.defense.filter(x => heroes[x]), miss: COLOSSEUM.defense.filter(x => !heroes[x]) };
+      const oF = { have: COLOSSEUM.offense.filter(x => heroes[x]), miss: COLOSSEUM.offense.filter(x => !heroes[x]) };
+
+      h += `<div class="box"><h3>🛡 Defense Formation (когда бьют тебя)</h3>`;
+      if (own.length) {
+        h += `<ul><li>Из этого состава у тебя есть: <b>${dF.have.join(', ') || '—'}</b></li>`;
+        if (dF.miss.length) h += `<li>Не хватает: <b>${dF.miss.join(', ')}</b> — замени своим героем того же типа войск.</li>`;
+        h += `</ul>${portraits(dF.have.length ? dF.have : COLOSSEUM.defense)}`;
+      } else {
+        h += portraits(COLOSSEUM.defense);
+      }
+      h += `</div>`;
+
+      h += `<div class="box"><h3>⚔️ Offense Formation (когда бьёшь ты)</h3>`;
+      if (own.length) {
+        h += `<ul><li>Из этого состава у тебя есть: <b>${oF.have.join(', ') || '—'}</b></li>`;
+        if (oF.miss.length) h += `<li>Не хватает: <b>${oF.miss.join(', ')}</b> — замени своим героем того же типа.</li>`;
+        h += `</ul>${portraits(oF.have.length ? oF.have : COLOSSEUM.offense)}`;
+      } else {
+        h += portraits(COLOSSEUM.offense);
+      }
+      h += `<ul><li>Можно менять <b>перед каждым боем</b>.</li></ul></div>`;
 
       h += `<div class="box"><h3>📋 Правила</h3>
       <ul>
