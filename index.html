@@ -701,7 +701,7 @@ function calcTable(p) {
 
 function portraits(list) {
   return `<div class="portraits">` + list.map(h =>
-    `<div class="portrait"><img src="${IMG[h] || ''}" alt="${h}" loading="lazy"><span>${h}</span></div>`
+    `<div class="portrait">${IMG[h] ? `<img src="${IMG[h]}" alt="${h}" loading="lazy" onerror="imgFail(this)">` : `<div class="noimg">ищу изображение</div>`}<span>${h}</span></div>`
   ).join('') + `</div>`;
 }
 
