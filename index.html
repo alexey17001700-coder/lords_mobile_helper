@@ -895,6 +895,48 @@ function build(p) {
       }
 
       const L = NEST_LEADERS[p.leader];
+
+      /* --- ГЕРОИ ИЗ ТВОИХ --- */
+      const hp = pickHeroes(need);
+      h += `<div class="box gold"><h3>🦸 Твой отряд на это гнездо</h3>`;
+      if (!hp.owned.length) {
+        h += `<ul><li>⚠️ Герои не отмечены. Вернись на первый экран и отметь, какие у тебя есть — подберу состав.</li></ul>`;
+      } else {
+        h += `<ul><li>Нужны те, кто усиливает <b>${needT.name.toLowerCase()}</b> — ими ты бьёшь по ${leadT.name.toLowerCase()}.</li></ul>`;
+        if (hp.exact.length) {
+          h += `<ul><li>✅ <b>Идеально подходят (${hp.exact.length}):</b> качают ${needT.name.toLowerCase()} — бери их.</li></ul>${portraits(hp.best)}`;
+        } else {
+          h += `<ul><li>⚠️ Героев на <b>${needT.name.toLowerCase()}</b> у тебя нет — берём замену ниже.</li></ul>`;
+        }
+        if (hp.army.length) {
+          h += `<ul><li>➕ <b>Замена — универсальные (${hp.army.length}):</b> качают всю армию, работают под любой тип.</li></ul>${portraits(hp.army.slice(0, 5))}`;
+        }
+        if (!hp.exact.length && hp.other.length) {
+          h += `<ul><li>🔁 <b>Крайняя замена (${hp.other.length}):</b> качают другой тип — бонуса по ${needT.name.toLowerCase()} не дадут, но слот не пустой.</li></ul>${portraits(hp.other.slice(0, 5))}`;
+        }
+      }
+      h += `</div>`;
+
+      /* --- ФАМИЛЬЯРЫ ИЗ ТВОИХ --- */
+      const fp = pickFamiliars(need, p.leader);
+      h += `<div class="box gold"><h3>🐉 Фамильяры на это гнездо</h3>`;
+      if (!fp.owned.length) {
+        h += `<ul><li>⚠️ Фамильяры не отмечены. Отметь на первом экране — подберу под гнездо.</li></ul>`;
+      } else {
+        h += `<ul><li>Цель: усилить <b>${needT.name.toLowerCase()}</b> ${needT.icon} — они бьют по ${leadT.name.toLowerCase()}.</li></ul>`;
+        if (fp.boost.list.length) {
+          h += `<ul><li>✅ <b>Идеально — ATK ${needT.name.toLowerCase()}:</b> ${fp.boost.txt(fp.boost.list)}</li></ul>`;
+        } else {
+          h += `<ul><li>⚠️ Фамильяра на <b>ATK ${needT.name.toLowerCase()}</b> у тебя нет — берём замену ниже.</li></ul>`;
+        }
+        if (fp.boost2.list.length) h += `<ul><li>➕ <b>На живучесть ${needT.name.toLowerCase()}:</b> ${fp.boost2.txt(fp.boost2.list)}</li></ul>`;
+        if (fp.armyAtk.list.length) h += `<ul><li>➕ <b>Универсальные на ATK армии:</b> ${fp.armyAtk.txt(fp.armyAtk.list)}</li></ul>`;
+        if (fp.debuff.list.length) h += `<ul><li>🎯 <b>Замена — ослабить врага:</b> ${fp.debuff.txt(fp.debuff.list)} — режут ${leadT.name.toLowerCase()} врага ${leadT.icon}.</li></ul>`;
+        if (fp.armyDeb.list.length) h += `<ul><li>➕ <b>Ослабить армию врага:</b> ${fp.armyDeb.txt(fp.armyDeb.list)}</li></ul>`;
+        if (fp.dmg.list.length) h += `<ul><li>➕ <b>Урон / стан:</b> ${fp.dmg.txt(fp.dmg.list)}</li></ul>`;
+      }
+      h += `</div>`;
+
       h += `<div class="box"><h3>🔍 Как опознать лидера</h3>
       <ul>
         <li><b>Монстры:</b> ${L.monsters}</li>
