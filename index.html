@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚔️ Lords Mobile — Помощник</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Courier New', monospace;
+    background: #05080a;
+    color: #c8ffd4;
+    min-height: 100vh;
+    padding: 14px;
+    background-image:
+      linear-gradient(rgba(0,255,140,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,140,.04) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  h1 {
+    font-size: 20px; letter-spacing: 2px; text-align: center;
+    color: #00ff9c; text-shadow: 0 0 12px #00ff9c88; margin-bottom: 4px;
+  }
+  .sub { text-align: center; font-size: 11px; color: #4d7a63; margin-bottom: 16px; letter-spacing: 1px; }
+  .panel {
+    border: 1px solid #00ff9c55; border-radius: 10px;
+    background: rgba(0,255,140,.035);
+    padding: 14px; margin-bottom: 14px;
+    box-shadow: 0 0 18px #00ff9c14 inset;
+  }
+  .panel h2 {
+    font-size: 13px; color: #00ff9c; letter-spacing: 1.5px;
+    margin-bottom: 12px; text-transform: uppercase;
+    border-left: 3px solid #00ff9c; padding-left: 8px;
+  }
+  label { display: block; font-size: 12px; color: #7fd8a8; margin: 10px 0 4px; }
+  select, input[type=number] {
+    width: 100%; padding: 9px; font-family: inherit; font-size: 14px;
+    background: #0a1210; color: #c8ffd4;
+    border: 1px solid #00ff9c44; border-radius: 6px; outline: none;
+  }
+  select:focus, input:focus { border-color: #00ff9c; box-shadow: 0 0 10px #00ff9c33; }
+  .row { display: flex; gap: 10px; }
+  .row > div { flex: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .chip {
+    font-size: 12px; padding: 7px 11px; border-radius: 20px; cursor: pointer;
+    border: 1px solid #00ff9c44; color: #7fd8a8; background: #0a1210;
+    user-select: none; transition: .15s;
+  }
+  .chip.on { background: #00ff9c; color: #04120b; border-color: #00ff9c; font-weight: bold; }
+  button.go {
+    width: 100%; padding: 14px; margin-top: 6px;
+    font-family: inherit; font-size: 15px; font-weight: bold; letter-spacing: 2px;
+    background: linear-gradient(90deg, #00ff9c, #00c878); color: #04120b;
+    border: none; border-radius: 8px; cursor: pointer;
+  }
+  button.go:active { transform: scale(.98); }
+  .out { display: none; }
+  .out.show { display: block; }
+  .box {
+    border: 1px solid #00ff9c66; border-radius: 10px;
+    background: rgba(0,255,140,.06); padding: 14px; margin-bottom: 12px;
+  }
+  .box.gold { border-color: #ffc94d88; background: rgba(255,201,77,.06); }
+  .box.warn { border-color: #ff6b6b88; background: rgba(255,107,107,.07); }
+  .box h3 { font-size: 14px; color: #00ff9c; margin-bottom: 8px; letter-spacing: 1px; }
+  .box.gold h3 { color: #ffc94d; }
+  .box.warn h3 { color: #ff8080; }
+  .big { font-size: 22px; font-weight: bold; color: #fff; text-shadow: 0 0 14px #00ff9c; margin: 6px 0; }
+  ul { list-style: none; }
+  li { font-size: 13px; padding: 4px 0 4px 16px; position: relative; line-height: 1.5; }
+  li:before { content: '▸'; position: absolute; left: 0; color: #00ff9c; }
+  .tag { font-size: 10px; padding: 2px 7px; border-radius: 4px; margin-left: 6px; }
+  .ok { background: #00ff9c22; color: #00ff9c; border: 1px solid #00ff9c55; }
+  .nw { background: #ffc94d22; color: #ffc94d; border: 1px solid #ffc94d55; }
+  .foot { text-align: center; font-size: 10px; color: #3d6152; margin-top: 18px; line-height: 1.7; }
+  .foot a { color: #00ff9c; text-decoration: none; }
+  .back { font-size: 12px; color: #7fd8a8; cursor: pointer; margin-bottom: 10px; display: inline-block; }
+  .back:hover { color: #00ff9c; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>⚔️ LORDS MOBILE</h1>
+  <div class="sub">ПОМОЩНИК · ЧЕМ ХОДИТЬ · КЕМ БИТЬ</div>
+
+  <!-- ЭКРАН 1: СТАТИСТИКА -->
+  <div id="screen1">
+    <div class="panel">
+      <h2>1 · Твоя статистика</h2>
+
+      <label>Уровень замка (Castle Level)</label>
+      <input type="number" id="castle" min="1" max="25" value="20">
+
+      <label>Каких войск у тебя больше всего</label>
+      <select id="mainTroop">
+        <option value="infantry">🛡 Пехота (Infantry)</option>
+        <option value="ranged">🏹 Стрелки (Ranged)</option>
+        <option value="cavalry">🐎 Кавалерия (Cavalry)</option>
+      </select>
+
+      <label>Максимальный тир твоих войск</label>
+      <select id="tier">
+        <option value="1">T1</option>
+        <option value="2">T2</option>
+        <option value="3">T3</option>
+        <option value="4">T4</option>
+        <option value="5">T5</option>
+      </select>
+
+      <label>На что заточена экипировка (War gear)</label>
+      <select id="gear">
+        <option value="atk">⚔️ На ATK (атака)</option>
+        <option value="def">🛡 На DEF (защита)</option>
+        <option value="hp">❤️ На HP (здоровье)</option>
+        <option value="mix">⚖️ Смешанная</option>
+      </select>
+
+      <label>Какие герои у тебя есть</label>
+      <div class="chips" id="heroChips">
+        <div class="chip on" data-h="free">🆓 Free (бесплатные)</div>
+        <div class="chip" data-h="paid">💰 Paid / Event</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>2 · Что делаем</h2>
+      <select id="task">
+        <option value="darknest">🏰 Бастион хаоса (Darknest)</option>
+        <option value="monster">🐉 Монстр (охота)</option>
+        <option value="colosseum">🏟 Колизей</option>
+        <option value="war">⚔️ КвК / война</option>
+      </select>
+
+      <div id="extraDarknest" style="display:none">
+        <label>Лидер гнезда (кого видно в гнезде)</label>
+        <select id="leader">
+          <option value="infantry">🛡 Пехота</option>
+          <option value="ranged">🏹 Стрелки</option>
+          <option value="cavalry">🐎 Кавалерия</option>
+          <option value="unknown">❓ Не знаю / анти-скаут</option>
+        </select>
+      </div>
+
+      <div id="extraMonster" style="display:none">
+        <label>Тип монстра (смотри Monster Manual)</label>
+        <select id="mtype">
+          <option value="pdef">🛡 High PDEF (высокая физ. защита)</option>
+          <option value="mdef">🔮 High MDEF (высокая маг. защита)</option>
+        </select>
+      </div>
+
+      <button class="go" id="btnGo">▶ ПОЛУЧИТЬ ПОДСКАЗКУ</button>
+    </div>
+  </div>
+
+  <!-- ЭКРАН 2: РЕЗУЛЬТАТ -->
+  <div id="screen2" class="out">
+    <span class="back" id="btnBack">◀ изменить данные</span>
+    <div id="result"></div>
+  </div>
+
+  <div class="foot">
+    Данные: <a href="https://lordsmobile.fandom.com" target="_blank">Lords Mobile Wiki</a> ·
+    База знаний: <a href="https://github.com/alexey17001700-coder/lords_mobile" target="_blank">репозиторий lords_mobile</a><br>
+    Контры войск подтверждены первоисточником (3 исследования в игре, pageid 8903-8905)
+  </div>
+</div>
+
+<script>
+/* ===== ДАННЫЕ (из репозитория lords_mobile, проверено по вики) ===== */
+
+// Контры: пехота → стрелки → кавалерия → пехота
+const TROOP = {
+  infantry: { name: 'Пехота',  icon: '🛡', beats: 'ranged',  beatenBy: 'cavalry' },
+  ranged:   { name: 'Стрелки', icon: '🏹', beats: 'cavalry', beatenBy: 'infantry' },
+  cavalry:  { name: 'Кавалерия', icon: '🐎', beats: 'infantry', beatenBy: 'ranged' }
+};
+
+// Герои против монстров (03_ГЕРОИ.md, 04_МОНСТРЫ.md)
+const MONSTER_HEROES = {
+  pdef: {
+    label: 'High PDEF',
+    free: ['Elementalist', 'Incinerator', 'Snow Queen', "Bombin' Goblin", 'Prima Donna'],
+    paid: ['Petite Devil', 'Dream Witch'],
+    note: 'Против высокой физической защиты берут INT-героев (магический урон).'
+  },
+  mdef: {
+    label: 'High MDEF',
+    free: ['Demon Slayer', 'Scarlet Bolt', 'Tracker', 'Black Crow', 'Death Archer'],
+    paid: ['Boommeister'],
+    note: 'Против высокой магической защиты берут AGI-героев (физический урон).'
+  }
+};
+
+// Колизей (08_КОЛИЗЕЙ.md)
+const COLOSSEUM = {
+  defense: ['Rose Knight', 'Prima Donna', 'Tracker', 'Death Knight', 'Demon Slayer'],
+  offense: ['Rose Knight', 'Tracker', 'Trickster', 'Prima Donna', 'Black Crow']
+};
+
+// Лидеры гнёзд Darknest (02_БАСТИОНЫ.md)
+const NEST_LEADERS = {
+  infantry: { monsters: 'Hell Drider, Grim Reaper, Gargantua, Frostwing, Bon Appeti, Tidal Titan, Serpent Vizier, Hootclaw, Undead Ogre', familiars: 'Terraspike, Bonehead, Oakroot, Beastmaster, Yeti, Krabby', enemies: 'Snapper, Fencer, Gladiator, Darkhand, Wraith' },
+  ranged:   { monsters: 'Snow Beast, Terrorthorn, Voodoo Shaman, Hardrox, Mega Maggot', familiars: 'Pyris, Tempestite, Magmalord, Magus, Mole Shaman, Aquiris, Totem, Evil Weevil, Bouldur', enemies: 'Hunter, Ranger, Cave Elder, Mage, Pumpkinator' },
+  cavalry:  { monsters: 'Saberfang, Noceros, Jade Wyrm, Gryphon, Blackwing, Queen Bee, Mecha Trojan', familiars: 'Strix, Jaziek, Harpy, Goblin', enemies: 'Bruiser, Cyclops, Finman, Codbone, Bot Boy' }
+};
+
+/* ===== ЛОГИКА ===== */
+
+const $ = id => document.getElementById(id);
+let heroes = { free: true, paid: false };
+
+// чипы героев
+document.querySelectorAll('#heroChips .chip').forEach(chip => {
+  chip.onclick = () => {
+    const k = chip.dataset.h;
+    heroes[k] = !heroes[k];
+    chip.classList.toggle('on', heroes[k]);
+  };
+});
+
+// показать нужный доп. вопрос
+$('task').onchange = () => {
+  const t = $('task').value;
+  $('extraDarknest').style.display = t === 'darknest' ? 'block' : 'none';
+  $('extraMonster').style.display  = t === 'monster'  ? 'block' : 'none';
+};
+$('task').onchange();
+
+$('btnGo').onclick = () => {
+  const p = {
+    castle: parseInt($('castle').value) || 1,
+    main: $('mainTroop').value,
+    tier: parseInt($('tier').value),
+    gear: $('gear').value,
+    task: $('task').value,
+    leader: $('leader').value,
+    mtype: $('mtype').value
+  };
+  $('result').innerHTML = build(p);
+  $('screen1').style.display = 'none';
+  $('screen2').classList.add('show');
+  window.scrollTo(0, 0);
+};
+
+$('btnBack').onclick = () => {
+  $('screen2').classList.remove('show');
+  $('screen1').style.display = 'block';
+};
+
+function heroList(kind) {
+  const out = [];
+  if (heroes.free) out.push(...kind.free.map(h => h + ' <span class="tag ok">free</span>'));
+  if (heroes.paid) out.push(...kind.paid.map(h => h + ' <span class="tag nw">paid</span>'));
+  if (!out.length) out.push('⚠️ У тебя не отмечены герои — отметь, какие есть');
+  return out;
+}
+
+function gearAdvice(gear, task) {
+  if (task === 'darknest') {
+    return gear === 'atk'
+      ? '✅ War-сет на ATK — то, что нужно. Гнездо не снимает щит и не даёт Battle Fury, потери всего 1% → DEF/HP не критичны.'
+      : '⚠️ Для Бастиона лучше War-сет на <b>ATK</b>. DEF/HP почти не нужны: потери в гнезде — всего 1% раненых.';
+  }
+  if (task === 'war') {
+    return gear === 'mix'
+      ? '✅ Смешанный сет — рабочий вариант для войны.'
+      : '⚠️ Для войны обычно нужен баланс ATK + DEF + HP (смешанный сет), а не перекос в одну сторону.';
+  }
+  return 'Экипировка на героев в этой задаче не влияет напрямую.';
+}
+
+function build(p) {
+  let h = '';
+
+  /* ---------- БАСТИОН ---------- */
+  if (p.task === 'darknest') {
+    if (p.leader === 'unknown') {
+      h += `<div class="box warn"><h3>❓ Лидер неизвестен</h3>
+      <ul><li>Тапни гнездо — увидишь <b>Leader</b>, Might и таймер.</li>
+      <li>Скаут даёт состав войск и уровень эссенции, <b>не снимая щит</b>.</li>
+      <li>Гнёзда с высокой эссенцией <b>всегда</b> с анти-скаутом — состав скрыт.</li>
+      <li>Тогда правило простое: <b>ралли одним типом войск</b>.</li></ul></div>`;
+    } else {
+      const need = TROOP[p.leader].beatenBy;   // чем бить
+      const needT = TROOP[need];
+      const leadT = TROOP[p.leader];
+      const have = p.main === need;
+
+      h += `<div class="box gold"><h3>🏰 ЧЕМ БИТЬ ЭТО ГНЕЗДО</h3>
+      <div class="big">${needT.icon} ${needT.name}</div>
+      <ul>
+        <li>Лидер гнезда: <b>${leadT.icon} ${leadT.name}</b> → внутри ${leadT.name.toLowerCase()}.</li>
+        <li>Контра: ${needT.name} бьёт ${leadT.name} <span class="tag ok">✅ проверено</span></li>
+      </ul></div>`;
+
+      if (have) {
+        h += `<div class="box"><h3>✅ Твои войска подходят</h3>
+        <ul><li>У тебя основной тип — <b>${TROOP[p.main].name}</b>, это и есть нужная контра.</li>
+        <li>Тир: <b>T${p.tier}</b>. Чем выше тир — тем больше урона (T2=×2, T3=×3, T4=×4.5, T5=×6).</li></ul></div>`;
+      } else {
+        h += `<div class="box warn"><h3>⚠️ Твоих основных войск НЕ хватит</h3>
+        <ul>
+          <li>У тебя больше всего <b>${TROOP[p.main].name}</b>, а бить надо <b>${needT.name}</b>.</li>
+          <li>${TROOP[p.main].name} против ${leadT.name} — это <b>плохая контра</b>, будут лишние потери.</li>
+          <li>Варианты: собрать ралли из ${needT.name.toLowerCase()} союзников, или тренировать ${needT.name.toLowerCase()}.</li>
+        </ul></div>`;
+      }
+
+      const L = NEST_LEADERS[p.leader];
+      h += `<div class="box"><h3>🔍 Как опознать лидера</h3>
+      <ul>
+        <li><b>Монстры:</b> ${L.monsters}</li>
+        <li><b>Фамильяры:</b> ${L.familiars}</li>
+        <li><b>Враги:</b> ${L.enemies}</li>
+      </ul></div>`;
+    }
+
+    h += `<div class="box"><h3>📋 Правила Бастиона</h3>
+    <ul>
+      <li>Берётся <b>ралли</b>: минимум 2 игрока, максимум 30.</li>
+      <li>НЕ снимает щит, НЕ даёт Battle Fury, НЕ даёт EXP/kills.</li>
+      <li>Потери: <b>99% целы, 1% ранены</b> — лечение дешёвое.</li>
+      <li>Гнездо живёт <b>24 часа</b>. Уровни 1–5, 6-й — после фазы защиты Королевства.</li>
+      <li>Ралли одним типом войск — так работает лучше всего.</li>
+    </ul></div>`;
+
+    h += `<div class="box"><h3>👕 Экипировка</h3><ul><li>${gearAdvice(p.gear, 'darknest')}</li></ul></div>`;
+  }
+
+  /* ---------- МОНСТР ---------- */
+  if (p.task === 'monster') {
+    const m = MONSTER_HEROES[p.mtype];
+    h += `<div class="box gold"><h3>🐉 КЕМ БИТЬ МОНСТРА (${m.label})</h3>
+    <div class="big">${p.mtype === 'pdef' ? '🔮 INT-герои' : '⚔️ AGI-герои'}</div>
+    <ul><li>${m.note}</li></ul></div>`;
+
+    h += `<div class="box"><h3>🦸 Твой отряд</h3><ul>`;
+    heroList(m).forEach(x => h += `<li>${x}</li>`);
+    h += `</ul></div>`;
+
+    h += `<div class="box"><h3>📋 Как охотиться</h3>
+    <ul>
+      <li>Нужна <b>гильдия</b>. Один отряд за раз, можно брать 1–5 героев.</li>
+      <li>Чаще всего берут <b>AGI и INT</b> героев. STR — редко, в основном на монстров Lv 5.</li>
+      <li><b>Monster Manual</b> (иконка инфо на монстре) показывает тип и нужных героев.</li>
+      <li>Энергия: Lv1=3000, Lv2=5000, Lv3=8000, Lv4=14000, Lv5=18000. Реген 1800/час.</li>
+      <li><b>DMG Increase</b> растёт от серии: 1 охота +14%, 10 охот +126.5%, 25 (макс) +404%.</li>
+      <li>Совет: бей серией <b>без буста</b> до макс. бонуса. Буст — только чтобы добить, если могут украсть килл.</li>
+    </ul></div>`;
+  }
+
+  /* ---------- КОЛИЗЕЙ ---------- */
+  if (p.task === 'colosseum') {
+    if (p.castle < 10) {
+      h += `<div class="box warn"><h3>🔒 Колизей закрыт</h3>
+      <ul><li>Открывается на <b>уровне замка 10</b>. У тебя ${p.castle}.</li></ul></div>`;
+    } else {
+      h += `<div class="box gold"><h3>🏟 КОЛИЗЕЙ — состав из 5 героев</h3>
+      <div class="big">⚔️ Подбирай под Созвездие недели</div>
+      <ul><li>Созвездия меняются <b>каждую неделю</b> и дают бусты определённым героям. Кнопка <b>Constellations</b> показывает текущее и следующее.</li></ul></div>`;
+
+      h += `<div class="box"><h3>🛡 Defense Formation (когда бьют тебя)</h3><ul>`;
+      COLOSSEUM.defense.forEach(x => h += `<li>${x}</li>`);
+      h += `</ul></div>`;
+
+      h += `<div class="box"><h3>⚔️ Offense Formation (когда бьёшь ты)</h3><ul>`;
+      COLOSSEUM.offense.forEach(x => h += `<li>${x}</li>`);
+      h += `</ul><ul><li>Можно менять <b>перед каждым боем</b>.</li></ul></div>`;
+
+      h += `<div class="box"><h3>📋 Правила</h3>
+      <ul>
+        <li><b>5 бесплатных входов в день</b> + за алмазы. Фамильяр <b>Bonehead</b> даёт +3–10 входов каждые 1–2 дня.</li>
+        <li>Список противников меняется <b>бесплатно</b> — перебирай под выгодный.</li>
+        <li>Победа над игроком выше рангом → <b>обмен рангами</b>.</li>
+        <li>Алмазы капают каждые 3 часа по рангу (1 место = 500, топ-100 = 125). Максимум накопления 20 000.</li>
+        <li>Ушедших игроков заменяет <b>NPC Guard</b>: Guard.2000 слабейший → Guard.0001 сильнейший.</li>
+      </ul></div>`;
+    }
+  }
+
+  /* ---------- ВОЙНА ---------- */
+  if (p.task === 'war') {
+    h += `<div class="box gold"><h3>⚔️ ВОЙНА / КвК</h3>
+    <div class="big">${TROOP[p.main].icon} Основа — ${TROOP[p.main].name}</div>
+    <ul><li>Твой основной тип: <b>${TROOP[p.main].name}</b> (T${p.tier}).</li></ul></div>`;
+
+    h += `<div class="box"><h3>🎯 Контры — что смотреть у врага</h3>
+    <ul>
+      <li>Враг с <b>пехотой</b> → бей <b>кавалерией</b> 🐎</li>
+      <li>Враг со <b>стрелками</b> → бей <b>пехотой</b> 🛡</li>
+      <li>Враг с <b>кавалерией</b> → бей <b>стрелками</b> 🏹</li>
+      <li>Все три типа контрят <b>Siege</b> (осадные).</li>
+    </ul></div>`;
+
+    h += `<div class="box"><h3>👕 Экипировка</h3><ul><li>${gearAdvice(p.gear, 'war')}</li></ul></div>`;
+
+    h += `<div class="box"><h3>🦸 Герои на войну</h3><ul>
+      <li>Free: <b>Rose Knight</b>, <b>Bombin' Goblin</b></li>
+      <li>Paid: <b>Watcher</b>, <b>Chaos Dragon</b>, <b>Berserker</b>, <b>Lore Weaver</b>, <b>Songstress of the Sea</b></li>
+    </ul></div>`;
+  }
+
+  /* ---------- ОБЩЕЕ ---------- */
+  h += `<div class="box"><h3>📌 Твои данные</h3><ul>
+    <li>Замок: <b>${p.castle}</b> · Основные войска: <b>${TROOP[p.main].name}</b> · Тир: <b>T${p.tier}</b></li>
+    <li>Экипировка: <b>${ {atk:'ATK',def:'DEF',hp:'HP',mix:'смешанная'}[p.gear] }</b> · Герои: <b>${heroes.free?'free ':''}${heroes.paid?'paid':''}</b></li>
+  </ul></div>`;
+
+  h += `<div class="box"><h3>⚠️ Честно про источники</h3><ul>
+    <li>Контры войск и лидеры гнёзд — <span class="tag ok">✅ проверено</span> по вики + первоисточник (исследования в игре).</li>
+    <li>Советы по экипировке для Бастиона — <span class="tag nw">⚠️ логика</span>, на вики точных рекомендаций нет.</li>
+    <li>Точной формулы урона в открытых источниках нет — не выдумываем.</li>
+  </ul></div>`;
+
+  return h;
+}
+</script>
+</body>
+</html>
