@@ -765,11 +765,56 @@ document.querySelectorAll('#famGrid .hcard').forEach(c => {
   };
 });
 
+// ===== ТАЛАНТЫ (19_ТАЛАНТЫ.md — вики Talent, pageid 6752) =====
+const TALENTS = [
+  { id:'mil_atk',  n:'Атака отрядов',         g:'Военные',   d:'Squad Offense — атака всех отрядов' },
+  { id:'mil_def',  n:'Защита отрядов',        g:'Военные',   d:'Squad Defense — защита отрядов' },
+  { id:'mil_hp',   n:'Здоровье отрядов',      g:'Военные',   d:'Squad Health — HP отрядов' },
+  { id:'mil_inf',  n:'Атака пехоты',          g:'Военные',   d:'Infantry Offense I–III' },
+  { id:'mil_ran',  n:'Атака стрелков',        g:'Военные',   d:'Ranged Offense I–III' },
+  { id:'mil_cav',  n:'Атака кавалерии',       g:'Военные',   d:'Cavalry Offense I–III' },
+  { id:'mil_siege',n:'Атака осадных',         g:'Военные',   d:'Siege Engine Offense I–III' },
+  { id:'mil_trap', n:'Ловушки',               g:'Военные',   d:'Trap Building / Trap Offense' },
+  { id:'mil_train',n:'Скорость тренировки',   g:'Военные',   d:'Training Speed I–II' },
+  { id:'eco_res',  n:'Скорость исследований', g:'Экономика', d:'Research I–II' },
+  { id:'eco_build',n:'Скорость строительства',g:'Экономика', d:'Construction Speed I–II' },
+  { id:'eco_gath', n:'Сбор ресурсов',         g:'Экономика', d:'Gathering I–II' },
+  { id:'eco_load', n:'Грузоподъёмность',      g:'Экономика', d:'Max Load I–II' },
+  { id:'eco_prod', n:'Производство ресурсов', g:'Экономика', d:'Food/Stone/Timber/Ore/Gold Production' }
+];
+let talents = {};
+
+$('talentGrid').innerHTML = TALENTS.map(t =>
+  `<div class="tcard" data-t="${t.id}" title="${t.d}"><b>${t.n}</b>${t.g}</div>`
+).join('');
+document.querySelectorAll('#talentGrid .tcard').forEach(c => {
+  c.onclick = () => { const k = c.dataset.t; talents[k] = !talents[k]; c.classList.toggle('on', talents[k]); };
+});
+
+// ===== ШАГИ ВИЗАРДА =====
+let curStep = 1;
+function goStep(n) {
+  curStep = n;
+  [1, 2, 3].forEach(i => $('step' + i).classList.toggle('on', i === n));
+  document.querySelectorAll('#stepbar div').forEach(d => {
+    const s = parseInt(d.dataset.s);
+    d.classList.toggle('on', s === n);
+    d.classList.toggle('done', s < n);
+  });
+  window.scrollTo(0, 0);
+}
+$('toStep2').onclick = () => goStep(2);
+$('toStep3').onclick = () => goStep(3);
+$('backStep1').onclick = () => goStep(1);
+$('backStep2').onclick = () => goStep(2);
+document.querySelectorAll('#stepbar div').forEach(d => d.onclick = () => goStep(parseInt(d.dataset.s)));
+
 // --- показать нужный доп. вопрос ---
 $('task').onchange = () => {
   const t = $('task').value;
   $('extraDarknest').style.display = t === 'darknest' ? 'block' : 'none';
   $('extraMonster').style.display  = t === 'monster'  ? 'block' : 'none';
+  $('noExtra').style.display = (t === 'darknest' || t === 'monster') ? 'none' : 'block';
 };
 $('task').onchange();
 
