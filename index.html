@@ -1259,21 +1259,43 @@ function build(p) {
 
       /* --- РАСЧЁТ --- */
       h += `<div class="box"><h3>📐 Расчёт по твоим данным</h3>
-      <table class="calc">`;
+      <table class="calc">
+        <tr><td></td><td></td><td style="text-align:right;font-size:11px;opacity:.65">сила</td><td style="text-align:right;font-size:11px;opacity:.65">войск</td><td style="text-align:right;font-size:11px;opacity:.65">мощь</td></tr>`;
       rows.forEach(r => {
         const isBest = r.t === need;
         h += `<tr class="${isBest ? 'best' : ''}">
           <td>${r.icon} ${r.name}${isBest ? ' <span class="tag ok">контра</span>' : ''}</td>
-          <td style="width:38%"><div class="bar" style="width:${r.pct}%"></div></td>
+          <td style="width:28%"><div class="bar" style="width:${r.pct}%"></div></td>
           <td style="text-align:right;white-space:nowrap">${r.pw.toFixed(2)}</td>
+          <td style="text-align:right;white-space:nowrap">${r.cnt.toLocaleString('ru')}</td>
+          <td style="text-align:right;white-space:nowrap">${r.mpct}%</td>
         </tr>`;
       });
       h += `</table>
       <ul>
-        <li>Формула: <b>тир × грейд × (1+ATK%) × (1+Army ATK%)</b> <span class="tag nw">⚠️ оценка</span></li>
+        <li>Сила типа: <b>тир × грейд × (1+ATK%) × (1+Army ATK%)</b> <span class="tag nw">⚠️ оценка</span></li>
+        <li>Мощь: <b>войск × сила × бонус контры</b> — сколько реально даст отряд <span class="tag nw">⚠️ оценка</span></li>
         <li>Твой сильнейший тип: <b>${strongest.icon} ${strongest.name}</b> (${strongest.pw.toFixed(2)}).</li>
         <li>Контра (${needT.name}) даёт <b>${ratio}%</b> от силы твоего лучшего типа.</li>
       </ul></div>`;
+
+      /* --- ХВАТАЕТ ЛИ ВОЙСК --- */
+      const cc = countCheck(p, need);
+      if (cc.size) {
+        if (cc.enough) {
+          h += `<div class="box"><h3>✅ Войск хватает — ${cc.cnt.toLocaleString('ru')} ${needT.name.toLowerCase()}</h3>
+          <ul><li>Это <b>${cc.share}%</b> от твоего размера армии (${cc.size.toLocaleString('ru')}).</li>
+          <li>Бери <b>максимум</b> в ралли — потери в гнезде всего 1%, терять нечего.</li></ul></div>`;
+        } else {
+          h += `<div class="box warn"><h3>⚠️ Контры мало — ${cc.cnt.toLocaleString('ru')} ${needT.name.toLowerCase()} (${cc.share}%)</h3>
+          <ul>
+            <li>Натренировано мало <b>${needT.name.toLowerCase()}</b> — на полное ралли не хватит.</li>
+            <li>Вариант 1: <b>дотренируй</b> ${needT.name.toLowerCase()} до размера армии.</li>
+            <li>Вариант 2: зайди <b>${strongest.name.toLowerCase()}</b> — у тебя там ${p.cnt[strongest.t].toLocaleString('ru')} войск.</li>
+            <li>Вариант 3: собери ралли — союзники добавят свои войска.</li>
+          </ul></div>`;
+        }
+      }
 
       /* --- ВЕРДИКТ --- */
       if (ratio >= 70) {
