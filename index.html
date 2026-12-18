@@ -1001,6 +1001,58 @@ function phalanxBlock(main) {
   return h;
 }
 
+/* ===== ТАЛАНТЫ ПОД ЗАДАЧУ (19_ТАЛАНТЫ.md) ===== */
+function talentBlock(p) {
+  const t = p.talents || [];
+  const need = p.task === 'darknest'
+    ? (p.leader !== 'unknown' ? TROOP[p.leader].beatenBy : p.main)
+    : p.main;
+  const map = { infantry: 'mil_inf', ranged: 'mil_ran', cavalry: 'mil_cav' };
+  const has = id => t.indexOf(id) >= 0;
+  let h = `<div class="box gold"><h3>🌟 Таланты под задачу</h3>`;
+  if (!t.length) {
+    h += `<ul><li>⚠️ Таланты не отмечены. Вернись на шаг 1 и отметь, что качаешь — подскажу, что добрать.</li></ul></div>`;
+    return h;
+  }
+  h += `<ul><li>Твой тип для этой задачи: <b>${TROOP[need].icon} ${TROOP[need].name}</b>.</li>`;
+  if (has(map[need])) h += `<li>✅ <b>Атака ${TROOP[need].name.toLowerCase()}</b> — уже качаешь, это главное под задачу.</li>`;
+  else h += `<li>⚠️ <b>Атака ${TROOP[need].name.toLowerCase()}</b> — НЕ отмечена. Это ключевой талант, добери его.</li>`;
+  h += has('mil_atk') ? `<li>✅ Атака отрядов — есть.</li>` : `<li>➕ Добери <b>Атака отрядов</b> (Squad Offense) — работает на все типы.</li>`;
+  h += has('mil_hp')  ? `<li>✅ Здоровье отрядов — есть.</li>` : `<li>➕ Добери <b>Здоровье отрядов</b> (Squad Health).</li>`;
+  if (p.task === 'darknest') h += `<li>💡 Для гнезда таланты на <b>ловушки и осадные</b> не нужны — гнездо не бьёт по стенам.</li>`;
+  const eco = t.filter(x => x.indexOf('eco_') === 0);
+  if (eco.length && (p.task === 'darknest' || p.task === 'war')) {
+    h += `<li>⚠️ Отмечены <b>экономические</b> таланты (${eco.length}). В бою они не работают. Сброс — 1,000 гемов, решай сам.</li>`;
+  }
+  h += `</ul></div>`;
+  return h;
+}
+
+/* ===== СООТНОШЕНИЕ ВОЙСК НА ПОХОД ===== */
+function ratioBlock(p) {
+  const need = p.task === 'darknest'
+    ? (p.leader !== 'unknown' ? TROOP[p.leader].beatenBy : p.main)
+    : p.main;
+  const n = TROOP[need];
+  const other = ['infantry', 'ranged', 'cavalry'].filter(x => x !== need);
+  let h = `<div class="box"><h3>⚖️ Соотношение войск на поход</h3><ul>`;
+  if (p.task === 'darknest') {
+    h += `<li>Основной тип — <b>${n.icon} ${n.name}</b> — бери <b>максимум</b>, сколько влезет в ралли. Потери в гнезде 1% — терять нечего. <span class="tag nw">⚠️ логика</span></li>`;
+    h += `<li>Буфер: <b>5–10 войск</b> другого типа вперёд (${TROOP[other[0]].icon} или ${TROOP[other[1]].icon}) — враг ударит по ним первым. <span class="tag ok">✅ вики</span></li>`;
+    h += `<li>Осадные (💣): <b>0</b> — они против стен и ловушек, в гнезде бесполезны. <span class="tag nw">⚠️ логика</span></li>`;
+    h += `<li>Подушка нужна: <b>да</b>, если ралли идёт одним типом — иначе твой тип встанет в первый ряд. <span class="tag ok">✅ вики</span></li>`;
+    h += `<li>Уровень бастиона: <b>${p.nestLv}</b>${p.nestLv >= 6 ? ' — топ-лут (эссенция 26–28), нужен 50% Size Boost и 80% армии.' : p.nestLv >= 4 ? ' — средний, обычное ралли.' : ' — слабый, хватит малого ралли.'}</li>`;
+  } else {
+    h += `<li>Основа — <b>${n.icon} ${n.name}</b>: ~<b>70%</b> отряда. <span class="tag nw">⚠️ логика</span></li>`;
+    h += `<li>Второй тип — <b>${TROOP[other[0]].icon} ${TROOP[other[0]].name}</b>: ~<b>20%</b> (прикрывает от контры).</li>`;
+    h += `<li>Третий тип — <b>${TROOP[other[1]].icon} ${TROOP[other[1]].name}</b>: ~<b>10%</b>.</li>`;
+    h += `<li>Осадные (💣): <b>0–5%</b> — только если бьёшь по стенам/ловушкам.</li>`;
+    h += `<li>Подушка: <b>нет</b> — в войне нужен полный урон, а не буфер.</li>`;
+  }
+  h += `</ul></div>`;
+  return h;
+}
+
 function build(p) {
   let h = '';
   const rows = calcTable(p);
