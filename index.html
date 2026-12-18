@@ -1509,30 +1509,48 @@ function build(p) {
 
   /* ---------- МОНСТР ---------- */
   if (p.task === 'monster') {
-    const m = MONSTER_HEROES[p.mtype];
-    h += `<div class="box gold"><h3>🐉 КЕМ БИТЬ МОНСТРА (${m.label})</h3>
-    <div class="big">${p.mtype === 'pdef' ? '🔮 INT-герои' : '⚔️ AGI-герои'}</div>
-    <ul><li>${m.note}</li></ul></div>`;
+    const md = MONSTER_DB[p.monster];
+    const lv = p.mlv || 1;
 
-    const mine = m.free.filter(x => heroes[x]).concat(m.paid.filter(x => heroes[x]));
-    if (mine.length) {
-      h += `<div class="box gold"><h3>🦸 Твой отряд на эту охоту</h3>
-      <div class="big">${mine.length >= 5 ? '✅ 5 героев — полный отряд' : '⚠️ Только ' + mine.length + ' из 5'}</div>
-      ${portraits(mine.slice(0, 5))}`;
-      if (mine.length < 5) {
-        const rest = ALL_HEROES.filter(x => heroes[x] && mine.indexOf(x) < 0).slice(0, 5 - mine.length);
-        h += `<ul><li>⚠️ Нужно <b>5 героев</b>. Из твоих подойдут как замена:</li></ul>`;
-        h += rest.length ? portraits(rest) : `<ul><li>Больше героев не отмечено — добавь на первом экране.</li></ul>`;
-      }
-      h += `</div>`;
+    if (!md) {
+      h += `<div class="box warn"><h3>⚠️ Монстр не выбран</h3><ul><li>Вернись назад и выбери монстра из списка.</li></ul></div>`;
     } else {
-      h += `<div class="box warn"><h3>⚠️ Герои не отмечены</h3><ul><li>Отметь на первом экране, какие герои у тебя есть — подберу отряд из 5.</li></ul></div>`;
-    }
+      const cls = md.c;
+      const freeList = (mline(md.f, lv) || '').split(',').map(s => s.trim()).filter(Boolean);
+      const paidList = (mline(md.p, lv) || '').split(',').map(s => s.trim()).filter(Boolean);
+      const rec = freeList.concat(paidList);
 
-    h += `<div class="box"><h3>🦸 Полный список под ${m.label}</h3>`;
-    h += `<ul><li><b>Free:</b> ${m.free.join(', ')}</li><li><b>Paid:</b> ${m.paid.join(', ')}</li></ul>`;
-    h += portraits(m.free.concat(m.paid));
-    h += `</div>`;
+      h += `<div class="box gold"><h3>🐉 ${p.monster} — Lv ${lv}</h3>
+      <div class="big">${cls === 'INT' ? '🔮 Нужны INT-герои (магический урон)' : '⚔️ Нужны AGI-герои (физический урон)'}</div>
+      <ul>
+        <li>Тип урона монстра: <b>${md.dt}</b></li>
+        <li>Монстр силён против: <b>${md.sa}</b></li>
+        <li>Класс героев под него: <b>${cls}</b></li>
+      </ul></div>`;
+
+      const mineRec = rec.filter(x => heroes[x]);
+      const sameCls = ALL_HEROES.filter(x => heroes[x] && HERO_CLASS[x] === cls && mineRec.indexOf(x) < 0);
+      const squad = mineRec.concat(sameCls).slice(0, 5);
+
+      if (squad.length) {
+        h += `<div class="box gold"><h3>🦸 Твой отряд на ${p.monster} Lv${lv}</h3>
+        <div class="big">${squad.length >= 5 ? '✅ 5 героев — полный отряд' : '⚠️ Только ' + squad.length + ' из 5'}</div>
+        ${portraits(squad)}`;
+        if (squad.length < 5) {
+          const rest = ALL_HEROES.filter(x => heroes[x] && squad.indexOf(x) < 0).slice(0, 5 - squad.length);
+          h += `<ul><li>⚠️ Нужно <b>5 героев</b>. Замена из твоих:</li></ul>`;
+          h += rest.length ? portraits(rest) : `<ul><li>Больше героев не отмечено — добавь на первом экране.</li></ul>`;
+        }
+        h += `</div>`;
+      } else {
+        h += `<div class="box warn"><h3>⚠️ Герои не отмечены</h3><ul><li>Отметь на первом экране, какие герои у тебя есть — подберу отряд из 5.</li></ul></div>`;
+      }
+
+      h += `<div class="box"><h3>📋 Рекомендованный состав на Lv${lv} (✅ вики)</h3>`;
+      h += `<ul><li><b>Free:</b> ${freeList.join(', ') || '—'}</li><li><b>Paid:</b> ${paidList.join(', ') || '—'}</li></ul>`;
+      h += portraits(rec);
+      h += `</div>`;
+    }
 
     h += `<div class="box"><h3>📋 Как охотиться</h3>
     <ul>
