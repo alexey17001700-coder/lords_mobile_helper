@@ -1031,6 +1031,22 @@ function tough(type, p) {
   return tierMult * gearDef * (1 + defPct / 100) * (1 + hpPct / 100);
 }
 
+// Мощь отряда: сколько войск × сила типа × бонус контры (⚠️ оценка, не формула игры)
+function might(type, p, enemyType) {
+  const cnt = (p.cnt && p.cnt[type]) || 0;
+  const isCounter = enemyType && TROOP[enemyType] && TROOP[enemyType].beatenBy === type;
+  const cb = isCounter ? (p.counterBonus || 1.5) : 1;
+  return cnt * power(type, p) * cb;
+}
+
+// Хватает ли войск нужного типа (⚠️ логика)
+function countCheck(p, need) {
+  const cnt = (p.cnt && p.cnt[need]) || 0;
+  const size = p.armySize || 0;
+  const share = size ? Math.round(cnt / size * 100) : 0;
+  return { cnt: cnt, size: size, share: share, enough: size ? cnt >= size * 0.5 : true };
+}
+
 // --- Подбор героев из тех, что есть у игрока ---
 function pickHeroes(needType) {
   const owned = ALL_HEROES.filter(h => heroes[h]);
