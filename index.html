@@ -604,7 +604,7 @@ document.querySelectorAll('#leaderChips .chip').forEach(chip => {
 
 // --- карточки фамильяров (с картинками) ---
 $('famGrid').innerHTML = FAMILIARS.map(f =>
-  `<div class="hcard" data-f="${f.n}" title="${f.tal}"><img src="${f.img}" alt="${f.n}" loading="lazy"><span>${f.n}</span></div>`
+  `<div class="hcard" data-f="${f.n}" title="${f.tal}">${f.img ? `<img src="${f.img}" alt="${f.n}" loading="lazy" onerror="imgFail(this)">` : `<div class="noimg">ищу изображение</div>`}<span>${f.n}</span></div>`
 ).join('');
 
 document.querySelectorAll('#famGrid .hcard').forEach(c => {
