@@ -806,6 +806,18 @@ function mline(obj, lv) {
   return '';
 }
 
+// Заполнить список монстров (24 обычных, ✅ вики)
+(function () {
+  const sel = document.getElementById('monster');
+  if (!sel) return;
+  Object.keys(MONSTER_DB).sort().forEach(function (n) {
+    const o = document.createElement('option');
+    o.value = n;
+    o.textContent = n;
+    sel.appendChild(o);
+  });
+})();
+
 // Колизей (08_КОЛИЗЕЙ.md)
 const COLOSSEUM = {
   defense: ['Rose Knight', 'Prima Donna', 'Tracker', 'Death Knight', 'Demon Slayer'],
