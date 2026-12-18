@@ -1271,6 +1271,12 @@ function build(p) {
     h += `</div>`;
   }
 
+  /* ---------- ТАЛАНТЫ ---------- */
+  h += talentBlock(p);
+
+  /* ---------- СООТНОШЕНИЕ ВОЙСК ---------- */
+  if (p.task === 'darknest' || p.task === 'war') h += ratioBlock(p);
+
   /* ---------- ОБЩЕЕ ---------- */
   const gradeName = { common:'Common', uncommon:'Uncommon', rare:'Rare', epic:'Epic', legendary:'Legendary', mythic:'Mythic', tempered:'Tempered' }[p.grade];
   h += `<div class="box"><h3>📌 Твои данные</h3><ul>
