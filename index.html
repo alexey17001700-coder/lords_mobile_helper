@@ -4,87 +4,184 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>⚔️ Lords Mobile — Помощник</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Marcellus&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ===== ФОН КАК В ИГРЕ: тёмный камень + сине-фиолетовая дымка ===== */
   body {
-    font-family: 'Courier New', monospace;
-    background: #05080a;
-    color: #c8ffd4;
+    font-family: 'Marcellus', Georgia, 'Times New Roman', serif;
+    color: #e8dcc0;
     min-height: 100vh;
     padding: 14px;
+    background-color: #0b0a14;
     background-image:
-      linear-gradient(rgba(0,255,140,.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,255,140,.04) 1px, transparent 1px);
-    background-size: 26px 26px;
+      radial-gradient(ellipse at 50% 0%, rgba(90,60,160,.35), transparent 60%),
+      radial-gradient(ellipse at 50% 100%, rgba(20,60,110,.30), transparent 60%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.014) 0 2px, transparent 2px 6px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.20) 0 3px, transparent 3px 7px);
+    background-attachment: fixed;
   }
   .wrap { max-width: 720px; margin: 0 auto; }
+
+  /* ===== ЗАГОЛОВОК: золото с обводкой ===== */
   h1 {
-    font-size: 20px; letter-spacing: 2px; text-align: center;
-    color: #00ff9c; text-shadow: 0 0 12px #00ff9c88; margin-bottom: 4px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 24px; font-weight: 800; letter-spacing: 3px; text-align: center;
+    background: linear-gradient(180deg, #fff3c4 0%, #f0c14b 45%, #a9761a 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 0 #2a1a05) drop-shadow(0 0 14px rgba(240,193,75,.45));
+    margin-bottom: 6px;
   }
-  .sub { text-align: center; font-size: 11px; color: #4d7a63; margin-bottom: 16px; letter-spacing: 1px; }
+  .sub {
+    text-align: center; font-size: 11px; letter-spacing: 3px;
+    color: #9c8a5e; margin-bottom: 18px; text-transform: uppercase;
+  }
+  .sub::before, .sub::after { content: '◆'; color: #c9a227; margin: 0 8px; font-size: 8px; }
+
+  /* ===== ПАНЕЛЬ: каменная плита с золотой рамкой ===== */
   .panel {
-    border: 1px solid #00ff9c55; border-radius: 10px;
-    background: rgba(0,255,140,.035);
-    padding: 14px; margin-bottom: 14px;
-    box-shadow: 0 0 18px #00ff9c14 inset;
+    position: relative;
+    border: 2px solid #8a6d1f;
+    border-radius: 6px;
+    background:
+      linear-gradient(180deg, rgba(48,42,72,.92), rgba(22,20,38,.95));
+    padding: 16px; margin-bottom: 16px;
+    box-shadow:
+      0 0 0 1px #3a2d0c inset,
+      0 0 22px rgba(0,0,0,.6),
+      0 0 30px rgba(120,90,220,.10) inset;
   }
+  /* золотые уголки */
+  .panel::before, .panel::after {
+    content: ''; position: absolute; width: 14px; height: 14px;
+    border: 2px solid #e0b64a; pointer-events: none;
+  }
+  .panel::before { top: 4px; left: 4px; border-right: none; border-bottom: none; }
+  .panel::after  { bottom: 4px; right: 4px; border-left: none; border-top: none; }
+
   .panel h2 {
-    font-size: 13px; color: #00ff9c; letter-spacing: 1.5px;
-    margin-bottom: 12px; text-transform: uppercase;
-    border-left: 3px solid #00ff9c; padding-left: 8px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 2px;
+    color: #f0c14b; text-transform: uppercase;
+    margin-bottom: 14px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(224,182,74,.35);
+    text-shadow: 0 1px 0 #000;
   }
-  label { display: block; font-size: 12px; color: #7fd8a8; margin: 10px 0 4px; }
+
+  label { display: block; font-size: 12px; color: #b9a97a; margin: 12px 0 5px; letter-spacing: .5px; }
+
   select, input[type=number] {
-    width: 100%; padding: 9px; font-family: inherit; font-size: 14px;
-    background: #0a1210; color: #c8ffd4;
-    border: 1px solid #00ff9c44; border-radius: 6px; outline: none;
+    width: 100%; padding: 10px; font-family: inherit; font-size: 14px;
+    background: linear-gradient(180deg, #14122a, #0d0c1c);
+    color: #f0e2b8;
+    border: 1px solid #7a6320; border-radius: 4px; outline: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,.5) inset;
   }
-  select:focus, input:focus { border-color: #00ff9c; box-shadow: 0 0 10px #00ff9c33; }
+  select:focus, input:focus {
+    border-color: #e0b64a;
+    box-shadow: 0 0 12px rgba(224,182,74,.35), 0 2px 6px rgba(0,0,0,.5) inset;
+  }
+
   .row { display: flex; gap: 10px; }
   .row > div { flex: 1; }
+
+  /* ===== ЧИПЫ: игровые кнопки ===== */
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
   .chip {
-    font-size: 12px; padding: 7px 11px; border-radius: 20px; cursor: pointer;
-    border: 1px solid #00ff9c44; color: #7fd8a8; background: #0a1210;
+    font-size: 12px; padding: 8px 13px; border-radius: 4px; cursor: pointer;
+    border: 1px solid #6b5620; color: #b9a97a;
+    background: linear-gradient(180deg, #2a2544, #17142c);
     user-select: none; transition: .15s;
+    box-shadow: 0 2px 5px rgba(0,0,0,.45);
   }
-  .chip.on { background: #00ff9c; color: #04120b; border-color: #00ff9c; font-weight: bold; }
+  .chip.on {
+    background: linear-gradient(180deg, #f5d271, #c9962a);
+    color: #2a1a05; border-color: #ffe9a8; font-weight: bold;
+    box-shadow: 0 0 14px rgba(240,193,75,.55);
+  }
+
+  /* ===== ГЛАВНАЯ КНОПКА: бронза/золото ===== */
   button.go {
-    width: 100%; padding: 14px; margin-top: 6px;
-    font-family: inherit; font-size: 15px; font-weight: bold; letter-spacing: 2px;
-    background: linear-gradient(90deg, #00ff9c, #00c878); color: #04120b;
-    border: none; border-radius: 8px; cursor: pointer;
+    width: 100%; padding: 15px; margin-top: 8px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 15px; font-weight: 800; letter-spacing: 2px;
+    background: linear-gradient(180deg, #ffe9a8 0%, #f0c14b 40%, #b07d18 100%);
+    color: #2a1a05;
+    border: 2px solid #6b4c0a; border-radius: 5px; cursor: pointer;
+    text-shadow: 0 1px 0 rgba(255,255,255,.45);
+    box-shadow: 0 4px 0 #5a3f08, 0 6px 16px rgba(0,0,0,.6);
   }
-  button.go:active { transform: scale(.98); }
+  button.go:active { transform: translateY(3px); box-shadow: 0 1px 0 #5a3f08, 0 3px 10px rgba(0,0,0,.6); }
+
   .out { display: none; }
   .out.show { display: block; }
+
+  /* ===== БОКСЫ РЕЗУЛЬТАТА ===== */
   .box {
-    border: 1px solid #00ff9c66; border-radius: 10px;
-    background: rgba(0,255,140,.06); padding: 14px; margin-bottom: 12px;
+    position: relative;
+    border: 1px solid #6b5620; border-radius: 5px;
+    background: linear-gradient(180deg, rgba(40,36,64,.85), rgba(18,16,32,.9));
+    padding: 14px; margin-bottom: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.5);
   }
-  .box.gold { border-color: #ffc94d88; background: rgba(255,201,77,.06); }
-  .box.warn { border-color: #ff6b6b88; background: rgba(255,107,107,.07); }
-  .box h3 { font-size: 14px; color: #00ff9c; margin-bottom: 8px; letter-spacing: 1px; }
-  .box.gold h3 { color: #ffc94d; }
-  .box.warn h3 { color: #ff8080; }
-  .big { font-size: 22px; font-weight: bold; color: #fff; text-shadow: 0 0 14px #00ff9c; margin: 6px 0; }
+  .box.gold {
+    border-color: #c9a227;
+    background: linear-gradient(180deg, rgba(70,56,20,.55), rgba(24,20,36,.92));
+    box-shadow: 0 0 20px rgba(224,182,74,.22), 0 3px 12px rgba(0,0,0,.5);
+  }
+  .box.warn {
+    border-color: #a83b3b;
+    background: linear-gradient(180deg, rgba(70,22,22,.55), rgba(24,16,20,.92));
+    box-shadow: 0 0 18px rgba(200,60,60,.20), 0 3px 12px rgba(0,0,0,.5);
+  }
+  .box h3 {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 1.5px;
+    color: #f0c14b; margin-bottom: 9px; text-shadow: 0 1px 0 #000;
+  }
+  .box.warn h3 { color: #ff9a9a; }
+
+  .big {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 22px; font-weight: 800; color: #fff6d8; margin: 8px 0;
+    text-shadow: 0 2px 0 #000, 0 0 18px rgba(240,193,75,.65);
+  }
+
   ul { list-style: none; }
-  li { font-size: 13px; padding: 4px 0 4px 16px; position: relative; line-height: 1.5; }
-  li:before { content: '▸'; position: absolute; left: 0; color: #00ff9c; }
-  .tag { font-size: 10px; padding: 2px 7px; border-radius: 4px; margin-left: 6px; }
-  .ok { background: #00ff9c22; color: #00ff9c; border: 1px solid #00ff9c55; }
-  .nw { background: #ffc94d22; color: #ffc94d; border: 1px solid #ffc94d55; }
-  .foot { text-align: center; font-size: 10px; color: #3d6152; margin-top: 18px; line-height: 1.7; }
-  .foot a { color: #00ff9c; text-decoration: none; }
-  .back { font-size: 12px; color: #7fd8a8; cursor: pointer; margin-bottom: 10px; display: inline-block; }
-  .back:hover { color: #00ff9c; }
+  li {
+    font-size: 13px; padding: 5px 0 5px 18px; position: relative; line-height: 1.55;
+    color: #ddd0ab;
+  }
+  li:before { content: '◆'; position: absolute; left: 0; top: 5px; color: #c9a227; font-size: 9px; }
+
+  .tag { font-size: 10px; padding: 2px 7px; border-radius: 3px; margin-left: 6px; letter-spacing: .5px; }
+  .ok { background: rgba(90,190,110,.16); color: #8fe0a0; border: 1px solid rgba(120,220,140,.45); }
+  .nw { background: rgba(224,182,74,.16); color: #f0c14b; border: 1px solid rgba(224,182,74,.45); }
+
+  .foot {
+    text-align: center; font-size: 10px; color: #6b5f42; margin-top: 20px; line-height: 1.8;
+    border-top: 1px solid rgba(224,182,74,.18); padding-top: 12px;
+  }
+  .foot a { color: #c9a227; text-decoration: none; }
+  .foot a:hover { color: #f0c14b; }
+
+  .back {
+    font-size: 12px; color: #b9a97a; cursor: pointer; margin-bottom: 12px;
+    display: inline-block; letter-spacing: 1px;
+    border: 1px solid #6b5620; border-radius: 4px; padding: 6px 12px;
+    background: linear-gradient(180deg, #2a2544, #17142c);
+  }
+  .back:hover { color: #f0c14b; border-color: #c9a227; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>⚔️ LORDS MOBILE</h1>
-  <div class="sub">ПОМОЩНИК · ЧЕМ ХОДИТЬ · КЕМ БИТЬ</div>
+  <div class="sub">Помощник · чем ходить · кем бить</div>
 
   <!-- ЭКРАН 1: СТАТИСТИКА -->
   <div id="screen1">
