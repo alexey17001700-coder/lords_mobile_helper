@@ -1527,7 +1527,9 @@ function build(p) {
       const paidList = (mline(md.p, lv) || '').split(',').map(s => s.trim()).filter(Boolean);
       const rec = freeList.concat(paidList);
 
+      const mimg = MON_IMG[p.monster];
       h += `<div class="box gold"><h3>🐉 ${p.monster} — Lv ${lv}</h3>
+      <div class="monhead">${mimg ? `<img src="${mimg}" alt="${p.monster}" onerror="imgFail(this)">` : `<div class="noimg">ищу изображение</div>`}</div>
       <div class="big">${cls === 'INT' ? '🔮 Нужны INT-герои (магический урон)' : '⚔️ Нужны AGI-герои (физический урон)'}</div>
       <ul>
         <li>Тип урона монстра: <b>${md.dt}</b></li>
