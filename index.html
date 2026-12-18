@@ -817,6 +817,60 @@ function gearAdvice(gear, task) {
   return 'Экипировка на героев в этой задаче не влияет напрямую.';
 }
 
+/* ===== ФАЛАНГИ (Army Lineups) — вики Army Lineup, pageid 8255 ===== */
+const PHALANX = {
+  infantry:   { name: 'Infantry Phalanx', front: 'Пехота',              counters: 'Ranged Phalanx',
+    grid: [['s','r','c','c','i'],['s','r','','','i'],['s','r','','','i'],['s','r','c','c','i']] },
+  ranged:     { name: 'Ranged Phalanx',   front: 'Стрелки',             counters: 'Cavalry Phalanx',
+    grid: [['s','c','i','i','r'],['s','c','','','r'],['s','c','','','r'],['s','c','i','i','r']] },
+  cavalry:    { name: 'Cavalry Phalanx',  front: 'Кавалерия',           counters: 'Infantry Phalanx',
+    grid: [['s','i','r','r','c'],['s','i','','','c'],['s','i','','','c'],['s','i','r','r','c']] },
+  infantry_w: { name: 'Infantry Wedge',   front: 'Пехота + Стрелки',    counters: 'Ranged Wedge',
+    grid: [['s','c','r','r',''],['s','c','','i','i'],['s','c','','i','i'],['s','c','r','r','']] },
+  ranged_w:   { name: 'Ranged Wedge',     front: 'Кавалерия + Стрелки', counters: 'Cavalry Wedge',
+    grid: [['s','i','c','c',''],['s','i','','r','r'],['s','i','','r','r'],['s','i','c','c','']] },
+  cavalry_w:  { name: 'Cavalry Wedge',    front: 'Пехота + Кавалерия',  counters: 'Infantry Wedge',
+    grid: [['s','r','i','i',''],['s','r','','c','c'],['s','r','','c','c'],['s','r','i','i','']] }
+};
+const TICON = { i: '🛡', r: '🏹', c: '🐎', s: '💣' };
+const TNAME = { i: 'Пехота', r: 'Стрелки', c: 'Кавалерия', s: 'Осадные' };
+/* формации, где основной тип стоит в защищённой колонке (тыл) — ⚠️ чтение схем вики */
+const PH_REC = { infantry: ['cavalry','ranged_w'], ranged: ['infantry','cavalry_w'], cavalry: ['ranged','infantry_w'] };
+
+function phalanxBlock(main) {
+  const rec = PH_REC[main] || [];
+  let h = `<div class="box gold"><h3>⚔️ Фаланга под твой тип (${TROOP[main].icon} ${TROOP[main].name})</h3>`;
+  h += `<ul>
+    <li>Основной тип — <b>${TROOP[main].name}</b> — ставь <b>в тыл</b>, а вперёд буфер 5–10 войск других типов. Враг ударит по буферу первым. <span class="tag ok">✅ вики</span></li>
+    <li>Рекомендую: <b>${rec.map(k => PHALANX[k].name).join('</b> или <b>')}</b> <span class="tag nw">⚠️ чтение схем</span></li>
+  </ul>`;
+
+  Object.keys(PHALANX).forEach(k => {
+    const ph = PHALANX[k];
+    const isRec = rec.indexOf(k) >= 0;
+    h += `<div style="margin-top:10px"><b>${isRec ? '⭐ ' : ''}${ph.name}</b> — фронт: ${ph.front}. Контрит: ${ph.counters}.</div>`;
+    h += `<table class="phgrid">`;
+    ph.grid.forEach(row => {
+      h += `<tr>`;
+      row.forEach(cell => {
+        if (!cell) { h += `<td class="empty">—</td>`; return; }
+        const isMain = TICON[cell] === TROOP[main].icon;
+        h += `<td class="${isMain ? 'main' : ''}" title="${TNAME[cell]}">${TICON[cell]}</td>`;
+      });
+      h += `</tr>`;
+    });
+    h += `</table>`;
+  });
+
+  h += `<ul>
+    <li>💣 Осадные · 🛡 Пехота · 🏹 Стрелки · 🐎 Кавалерия. Золотом — твой основной тип.</li>
+    <li>⚠️ Колонки вики не подписаны — «фронт = тип из названия» из описания вики, а «тыл = защищённая колонка» — моё чтение схем.</li>
+    <li>Правило 4 отрядов: 5-й герой того же типа не даёт Squad DMG, но пассивные бусты армии даёт.</li>
+    <li>Формации можно тестировать через <b>Drill</b> в экране Army Lineup.</li>
+  </ul></div>`;
+  return h;
+}
+
 function build(p) {
   let h = '';
   const rows = calcTable(p);
