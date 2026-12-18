@@ -575,11 +575,18 @@
       </div>
 
       <div id="extraMonster" style="display:none">
-        <label>Тип монстра (смотри Monster Manual)</label>
-        <select id="mtype">
-          <option value="pdef">🛡 High PDEF (высокая физ. защита)</option>
-          <option value="mdef">🔮 High MDEF (высокая маг. защита)</option>
+        <label>Монстр (кого охотим)</label>
+        <select id="monster"></select>
+
+        <label>Уровень монстра</label>
+        <select id="mlv">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5 — самый сильный</option>
         </select>
+        <ul style="margin-top:10px"><li>Список — 24 обычных монстра. Тип урона и класс героев подтянутся автоматически (✅ вики).</li></ul>
       </div>
 
       <div class="nav"><button class="prev" id="backStep2">◀ НАЗАД</button><button class="next" id="btnGo">▶ ПОЛУЧИТЬ ПОДСКАЗКУ</button></div>
