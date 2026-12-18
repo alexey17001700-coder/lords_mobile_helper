@@ -566,6 +566,70 @@ const FAMILIARS = [
   { n: 'Jade Wyrm',       img: 'img/fam_jade_wyrm.png',       b: null,   tal: '-9% урона при 4% потерь' }
 ];
 
+/* ===== РОЛИ ГЕРОЕВ (✅ из 03_ГЕРОИ.md — вики, стр. Hero)
+   t = какой род войск усиливает: infantry/ranged/cavalry/siege/army (вся армия) ===== */
+const HERO_DATA = {
+  // Event
+  'Boommeister':        { t: 'army' },     'Flower Maiden':   { t: 'army' },
+  'Chaos Dragon':       { t: 'army' },     'Watcher':         { t: 'army' },
+  'Pegasus':            { t: 'infantry' }, 'Stellina Unicorno': { t: 'cavalry' },
+  // Free
+  'Black Crow':         { t: 'ranged' },   "Bombin' Goblin":  { t: 'army' },
+  'Child of Light':     { t: 'cavalry' },  'Death Archer':    { t: 'ranged' },
+  'Death Knight':       { t: 'cavalry' },  'Demon Slayer':    { t: 'infantry' },
+  'Elementalist':       { t: 'siege' },    'Incinerator':     { t: 'siege' },
+  'Night Raven':        { t: 'cavalry' },  'Oath Keeper':     { t: 'infantry' },
+  'Prima Donna':        { t: 'siege' },    'Rose Knight':     { t: 'cavalry' },
+  'Scarlet Bolt':       { t: 'infantry' }, 'Sage of Storms':  { t: 'cavalry' },
+  'Sea Squire':         { t: 'infantry' }, 'Snow Queen':      { t: 'ranged' },
+  'Shade':              { t: 'infantry' }, 'Soul Forger':     { t: 'infantry' },
+  'Trickster':          { t: 'ranged' },   'Tracker':         { t: 'ranged' },
+  // Paid
+  'Barbarian':          { t: 'cavalry' },  'Berserker':       { t: 'army' },
+  'Chronicler':         { t: 'army' },     'Cursed Hunter':   { t: 'infantry' },
+  'Dark Follower':      { t: 'siege' },    'Dark Magister':   { t: 'ranged' },
+  'Dream Witch':        { t: 'army' },     'Don Guapo':       { t: 'cavalry' },
+  'Ethereal Guide':     { t: 'ranged' },   'Femme Fatale':    { t: 'infantry' },
+  'Grim Wolf':          { t: 'infantry' }, 'Grove Guardian':  { t: 'ranged' },
+  'Holy Sword':         { t: 'infantry' }, 'Lightweaver':     { t: 'infantry' },
+  'Lore Weaver':        { t: 'army' },     'Magmaroid':       { t: 'infantry' },
+  'Mastercook':         { t: 'ranged' },   'Necroduke':       { t: 'cavalry' },
+  'Oracle':             { t: 'army' },     'Petite Devil':    { t: 'ranged' },
+  'Prince of Thieves':  { t: 'army' },     'Sand Sage':       { t: 'ranged' },
+  'Shape Shifter':      { t: 'cavalry' },  'Shield Maiden':   { t: 'infantry' },
+  'Snail Princess':     { t: 'ranged' },   'Songstress of the Sea': { t: 'army' },
+  'Steambot':           { t: 'cavalry' },  'Storm Fox':       { t: 'army' },
+  'The Big Guy':        { t: 'infantry' }, 'Twilight Priestess': { t: 'infantry' },
+  'Vengeful Centaur':   { t: 'cavalry' },  'Wandering Alchemist': { t: 'ranged' },
+  'Wave Crasher':       { t: 'cavalry' },  'Witch Doll':      { t: 'cavalry' }
+};
+
+/* ===== РОЛИ ФАМИЛЬЯРОВ (✅ из 10_ФАМИЛЬЯРЫ.md — вики, стр. Familiar)
+   t = на кого работает · e = эффект: atk/hp/def/shield/debuff/dmg/stun/tactics/counter ===== */
+const FAM_DATA = {
+  'Jaziek':          { t: 'cavalry',  e: 'debuff' }, 'Engineer':    { t: 'infantry', e: 'atk' },
+  'Oakroot':         { t: 'infantry', e: 'debuff' }, 'Magmalord':   { t: 'ranged',   e: 'debuff' },
+  'Territe':         { t: 'army',     e: 'debuff' }, 'Yeti':        { t: 'cavalry',  e: 'atk' },
+  'Beastmaster':     { t: 'cavalry',  e: 'debuff' }, 'Terraspike':  { t: 'infantry', e: 'debuff' },
+  'Gnome':           { t: 'ranged',   e: 'atk' },    'Aquiris':     { t: 'army',     e: 'debuff' },
+  'Sorcerer':        { t: 'ranged',   e: 'hp' },     'Strix':       { t: 'cavalry',  e: 'hp' },
+  'Evil Weevil':     { t: 'army',     e: 'hp' },     'Totempest':   { t: 'ranged',   e: 'def' },
+  'Tempestite':      { t: 'army',     e: 'stun' },   'Harpy':       { t: 'infantry', e: 'hp' },
+  'Bonehead':        { t: 'infantry', e: 'def' },    'Krabby':      { t: 'army',     e: 'def' },
+  'Bouldur':         { t: 'cavalry',  e: 'def' },    'Pyris':       { t: 'army',     e: 'tactics' },
+  'Mole Shaman':     { t: 'infantry', e: 'atk' },    'Magus':       { t: 'ranged',   e: 'atk' },
+  'Goblin':          { t: 'cavalry',  e: 'atk' },    'Gemming Gremlin': { t: 'infantry', e: 'atk' },
+  'Trickstar':       { t: 'ranged',   e: 'atk' },    'Noceros':     { t: 'cavalry',  e: 'atk' },
+  'Gryphon':         { t: 'army',     e: 'atk' },    'Snow Beast':  { t: 'ranged',   e: 'shield' },
+  'Mega Maggot':     { t: 'army',     e: 'stun' },   'Saberfang':   { t: 'cavalry',  e: 'shield' },
+  'Hoarder':         { t: 'infantry', e: 'shield' }, 'Mecha Trojan':{ t: 'cavalry',  e: 'hp' },
+  'Tidal Titan':     { t: 'infantry', e: 'hp' },     'Hell Drider': { t: 'army',     e: 'stun' },
+  'Grim Reaper':     { t: 'army',     e: 'dmg' },    'Huey Hops':   { t: 'army',     e: 'dmg' },
+  'Bon Appeti':      { t: 'army',     e: 'dmg' },    'Gargantua':   { t: 'army',     e: 'dmg' },
+  'Frostwing':       { t: 'army',     e: 'dmg' },    'Queen Bee':   { t: 'army',     e: 'dmg' },
+  'Blackwing':       { t: 'army',     e: 'dmg' },    'Jade Wyrm':   { t: 'army',     e: 'counter' }
+};
+
 /* ===== ЛОГИКА ===== */
 
 const $ = id => document.getElementById(id);
