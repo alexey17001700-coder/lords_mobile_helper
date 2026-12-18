@@ -455,6 +455,52 @@ const ALL_HEROES = [
   'Scarlet Bolt', 'Death Archer', 'Boommeister', 'Watcher', 'Chaos Dragon', 'Berserker'
 ];
 
+// Фамильяры с Army Talents (10_ФАМИЛЬЯРЫ.md). b = тип бонуса для расчёта (⚠️ оценка)
+const FAMILIARS = [
+  { n: 'Jaziek',          img: 'img/fam_jaziek.png',          b: null,   tal: 'Cavalry HP Debuff' },
+  { n: 'Engineer',        img: 'img/fam_engineer.png',        b: 'atk',  tal: 'Infantry ATK' },
+  { n: 'Oakroot',         img: 'img/fam_oakroot.png',         b: 'def',  tal: 'Infantry DEF Debuff' },
+  { n: 'Magmalord',       img: 'img/fam_magmalord.png',       b: 'hp',   tal: 'Ranged HP Debuff' },
+  { n: 'Territe',         img: 'img/fam_territe.png',         b: 'def',  tal: 'Army DEF Debuff' },
+  { n: 'Yeti',            img: 'img/fam_yeti.png',            b: 'atk',  tal: 'Cavalry ATK' },
+  { n: 'Beastmaster',     img: 'img/fam_beastmaster.png',     b: 'def',  tal: 'Cavalry DEF Debuff' },
+  { n: 'Terraspike',      img: 'img/fam_terraspike.png',      b: 'hp',   tal: 'Infantry HP Debuff' },
+  { n: 'Gnome',           img: 'img/fam_gnome.png',           b: 'atk',  tal: 'Ranged ATK' },
+  { n: 'Aquiris',         img: 'img/fam_aquiris.png',         b: 'hp',   tal: 'Army HP Debuff' },
+  { n: 'Sorcerer',        img: 'img/fam_sorcerer.png',        b: 'hp',   tal: '+Ranged HP при 10% потерь' },
+  { n: 'Strix',           img: 'img/fam_strix.png',           b: 'hp',   tal: '+Cavalry HP при 10% потерь' },
+  { n: 'Evil Weevil',     img: 'img/fam_evil_weevil.png',     b: 'hp',   tal: 'Army Max HP' },
+  { n: 'Totempest',       img: 'img/fam_totempest.png',       b: 'def',  tal: '+Ranged DEF при 10% потерь' },
+  { n: 'Tempestite',      img: 'img/fam_tempestite.png',      b: null,   tal: 'Stun врага при 10% потерь' },
+  { n: 'Harpy',           img: 'img/fam_harpy.png',           b: 'hp',   tal: '+Infantry HP при 10% потерь' },
+  { n: 'Bonehead',        img: 'img/fam_bonehead.png',        b: 'def',  tal: '+Infantry DEF при 10% потерь' },
+  { n: 'Krabby',          img: 'img/fam_krabby.png',          b: 'def',  tal: 'Army DEF' },
+  { n: 'Bouldur',         img: 'img/fam_bouldur.png',         b: 'def',  tal: '+Cavalry DEF при 10% потерь' },
+  { n: 'Pyris',           img: 'img/fam_pyris.png',           b: null,   tal: 'Boosts Heroes Tactics Skills' },
+  { n: 'Mole Shaman',     img: 'img/fam_mole_shaman.png',     b: 'atk',  tal: '+60% Infantry ATK/HP 15с при 5% потерь' },
+  { n: 'Magus',           img: 'img/fam_magus.png',           b: 'atk',  tal: '+60% Ranged ATK/HP 15с при 5% потерь' },
+  { n: 'Goblin',          img: 'img/fam_goblin.png',          b: 'atk',  tal: '+Cavalry ATK при 10% (стакается)' },
+  { n: 'Gemming Gremlin', img: 'img/fam_gemming_gremlin.png', b: 'atk',  tal: '+Infantry ATK при 10% (стакается)' },
+  { n: 'Trickstar',       img: 'img/fam_trickstar.png',       b: 'atk',  tal: '+Ranged ATK при 10% (стакается)' },
+  { n: 'Noceros',         img: 'img/fam_noceros.png',         b: 'atk',  tal: '+60% Cavalry ATK/HP 15с при 5% потерь' },
+  { n: 'Gryphon',         img: 'img/fam_gryphon.png',         b: 'atk',  tal: '+Army ATK при 10% потерь' },
+  { n: 'Snow Beast',      img: 'img/fam_snow_beast.png',      b: 'def',  tal: 'Shield для Ranged при 12% потерь' },
+  { n: 'Mega Maggot',     img: 'img/fam_mega_maggot.png',     b: null,   tal: 'Stun всех врагов при 12% потерь' },
+  { n: 'Saberfang',       img: 'img/fam_saberfang.png',       b: 'def',  tal: 'Shield для Cavalry при 12% потерь' },
+  { n: 'Hoarder',         img: 'img/fam_hoarder.png',         b: 'def',  tal: 'Shield для Infantry при 12% потерь' },
+  { n: 'Mecha Trojan',    img: 'img/fam_mecha_trojan.png',    b: 'hp',   tal: 'Cavalry HP / Army DEF' },
+  { n: 'Tidal Titan',     img: 'img/fam_tidal_titan.png',     b: 'hp',   tal: 'Infantry HP / Army DEF' },
+  { n: 'Hell Drider',     img: 'img/fam_hell_drider.png',     b: 'hp',   tal: 'Petrify врага 11с при 7% потерь' },
+  { n: 'Grim Reaper',     img: 'img/fam_grim_reaper.png',     b: null,   tal: 'Kills highest tier enemy troops' },
+  { n: 'Huey Hops',       img: 'img/fam_huey_hops.png',       b: null,   tal: 'Урон по врагу при 8% потерь' },
+  { n: 'Bon Appeti',      img: 'img/fam_bon_appeti.png',      b: 'atk',  tal: 'Урон при 4% потерь' },
+  { n: 'Gargantua',       img: 'img/fam_gargantua.png',       b: 'atk',  tal: 'Урон при 4% потерь' },
+  { n: 'Frostwing',       img: 'img/fam_frostwing.png',       b: 'atk',  tal: 'Урон при 8% потерь' },
+  { n: 'Queen Bee',       img: 'img/fam_queen_bee.png',       b: 'hp',   tal: 'Урон при 8% потерь' },
+  { n: 'Blackwing',       img: 'img/fam_blackwing.png',       b: 'atk',  tal: 'Урон при 4% потерь' },
+  { n: 'Jade Wyrm',       img: 'img/fam_jade_wyrm.png',       b: null,   tal: '-9% урона при 4% потерь' }
+];
+
 /* ===== ЛОГИКА ===== */
 
 const $ = id => document.getElementById(id);
