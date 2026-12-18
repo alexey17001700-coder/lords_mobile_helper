@@ -1219,7 +1219,10 @@ function ratioBlock(p) {
 
 function build(p) {
   let h = '';
-  const rows = calcTable(p);
+  const needType = p.task === 'darknest'
+    ? (p.leader !== 'unknown' ? TROOP[p.leader].beatenBy : p.main)
+    : p.main;
+  const rows = calcTable(p, needType);
   const strongest = rows.slice().sort((a, b) => b.pw - a.pw)[0];
 
   /* ---------- БАСТИОН ---------- */
