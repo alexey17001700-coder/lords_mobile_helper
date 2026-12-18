@@ -301,9 +301,12 @@
     flex: 1; padding: 15px; font-family: 'Cinzel', Georgia, serif;
     font-size: 13px; font-weight: 800; letter-spacing: 1.5px;
     border-radius: 999px; cursor: pointer; border: 2px solid #6b4c0a;
+    transition: transform .12s ease, box-shadow .12s ease, filter .2s ease, border-color .2s ease;
   }
   .nav .next { background: linear-gradient(180deg,#ffe9a8,#f0c14b 40%,#b07d18); color: #2a1a05; box-shadow: 0 5px 0 #5a3f08; }
   .nav .prev { background: linear-gradient(180deg, rgba(42,37,68,.92), rgba(23,20,44,.92)); color: #c3b184; border-color: rgba(107,86,32,.9); }
+  .nav .next:hover { filter: brightness(1.10); box-shadow: 0 5px 0 #5a3f08, 0 10px 24px rgba(240,193,75,.32); }
+  .nav .prev:hover { border-color: #c9a227; color: #f0c14b; }
   .nav button:active { transform: translateY(3px); box-shadow: 0 2px 0 #5a3f08; }
 
   /* ===== КАРТОЧКИ ТАЛАНТОВ ===== */
