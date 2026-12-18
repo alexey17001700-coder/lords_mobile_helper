@@ -159,11 +159,19 @@
   /* ===== СЕТКА ФАЛАНГИ ===== */
   .phgrid { width: 100%; border-collapse: separate; border-spacing: 4px; margin: 8px 0 4px; }
   .phgrid td {
-    text-align: center; font-size: 17px; padding: 6px 2px; border-radius: 10px;
-    background: rgba(30,26,52,.55); border: 1px solid rgba(107,86,32,.45);
+    text-align: center; font-size: 17px; padding: 7px 2px; border-radius: 11px;
+    background: linear-gradient(180deg, rgba(44,38,74,.72), rgba(20,17,38,.72));
+    border: 1px solid rgba(107,86,32,.50);
+    box-shadow: 0 2px 6px rgba(0,0,0,.45) inset;
+    transition: transform .15s ease, box-shadow .15s ease;
   }
-  .phgrid td.empty { opacity: .22; font-size: 13px; }
-  .phgrid td.main { background: rgba(224,182,74,.20); border-color: rgba(240,193,75,.75); box-shadow: 0 0 10px rgba(240,193,75,.35); }
+  .phgrid td:hover { transform: scale(1.08); }
+  .phgrid td.empty { opacity: .20; font-size: 13px; }
+  .phgrid td.main {
+    background: linear-gradient(180deg, rgba(255,233,168,.30), rgba(176,125,24,.22));
+    border-color: rgba(240,193,75,.85);
+    box-shadow: 0 0 14px rgba(240,193,75,.45), 0 2px 6px rgba(0,0,0,.45) inset;
+  }
   .hcard span {
     display: block; font-size: 9px; text-align: center; padding: 4px 2px 5px;
     color: #c3b184; line-height: 1.2; letter-spacing: .2px;
