@@ -118,8 +118,19 @@
     position: relative; cursor: pointer; border-radius: 16px; overflow: hidden;
     border: 2px solid rgba(107,86,32,.9);
     background: linear-gradient(180deg, rgba(42,37,68,.95), rgba(18,16,34,.95));
-    transition: .15s; box-shadow: 0 4px 10px rgba(0,0,0,.5);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,.5);
   }
+  .hcard:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 10px 22px rgba(0,0,0,.65); }
+  /* группы: цвет рамки */
+  .hcard.g-event { border-color: rgba(168,110,240,.85); }
+  .hcard.g-event:hover { box-shadow: 0 10px 22px rgba(0,0,0,.65), 0 0 16px rgba(168,110,240,.45); }
+  .hcard.g-free  { border-color: rgba(90,190,110,.80); }
+  .hcard.g-free:hover { box-shadow: 0 10px 22px rgba(0,0,0,.65), 0 0 16px rgba(90,190,110,.45); }
+  .hcard.g-paid  { border-color: rgba(224,182,74,.85); }
+  .hcard.g-paid:hover { box-shadow: 0 10px 22px rgba(0,0,0,.65), 0 0 16px rgba(224,182,74,.45); }
+  .hcard.g-fam   { border-color: rgba(90,170,220,.80); }
+  .hcard.g-fam:hover { box-shadow: 0 10px 22px rgba(0,0,0,.65), 0 0 16px rgba(90,170,220,.45); }
   .hcard img { width: 100%; height: 74px; object-fit: cover; display: block; opacity: .82; }
   .noimg {
     width: 100%; height: 74px; display: flex; align-items: center; justify-content: center;
