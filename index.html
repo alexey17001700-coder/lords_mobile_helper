@@ -1066,10 +1066,21 @@ function build(p) {
 
     h += `<div class="box"><h3>👕 Экипировка</h3><ul><li>${gearAdvice(p.gear, 'war')}</li></ul></div>`;
 
-    h += `<div class="box"><h3>🦸 Герои на войну</h3>
-    <ul><li>Free: <b>Rose Knight</b>, <b>Bombin' Goblin</b></li>
-    <li>Paid: <b>Watcher</b>, <b>Chaos Dragon</b>, <b>Berserker</b>, <b>Lore Weaver</b>, <b>Songstress of the Sea</b></li></ul>
-    ${portraits(['Rose Knight', "Bombin' Goblin", 'Watcher', 'Chaos Dragon', 'Berserker'])}</div>`;
+    const warList = ['Rose Knight', "Bombin' Goblin", 'Watcher', 'Chaos Dragon', 'Berserker', 'Lore Weaver', 'Songstress of the Sea'];
+    const warHave = warList.filter(x => heroes[x]);
+    h += `<div class="box"><h3>🦸 Герои на войну</h3>`;
+    if (warHave.length) {
+      h += `<ul><li>Из рекомендованных у тебя есть: <b>${warHave.join(', ')}</b></li></ul>${portraits(warHave)}`;
+      if (warHave.length < 5) {
+        const wp = pickHeroes(p.main);
+        const extra = wp.exact.concat(wp.army).filter(x => warHave.indexOf(x) < 0).slice(0, 5 - warHave.length);
+        if (extra.length) h += `<ul><li>Добор под твой тип (${TROOP[p.main].name}):</li></ul>${portraits(extra)}`;
+      }
+    } else {
+      const wp = pickHeroes(p.main);
+      h += `<ul><li>Рекомендованных нет. Из твоих под твой тип (${TROOP[p.main].name}):</li></ul>${portraits(wp.best.length ? wp.best : warList.slice(0, 5))}`;
+    }
+    h += `</div>`;
   }
 
   /* ---------- ОБЩЕЕ ---------- */
