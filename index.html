@@ -529,12 +529,16 @@ document.querySelectorAll('#leaderChips .chip').forEach(chip => {
   };
 });
 
-// --- чипы фамильяров ---
-document.querySelectorAll('#famChips .chip').forEach(chip => {
-  chip.onclick = () => {
-    const k = chip.dataset.f;
-    fams[k] = !fams[k];
-    chip.classList.toggle('on', fams[k]);
+// --- карточки фамильяров (с картинками) ---
+$('famGrid').innerHTML = FAMILIARS.map(f =>
+  `<div class="hcard" data-f="${f.n}" title="${f.tal}"><img src="${f.img}" alt="${f.n}" loading="lazy"><span>${f.n}</span></div>`
+).join('');
+
+document.querySelectorAll('#famGrid .hcard').forEach(c => {
+  c.onclick = () => {
+    const n = c.dataset.f;
+    fams[n] = !fams[n];
+    c.classList.toggle('on', fams[n]);
   };
 });
 
