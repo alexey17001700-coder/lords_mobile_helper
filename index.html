@@ -570,9 +570,12 @@ let fams = {};                   // выбранные фамильяры (по 
 let leaderOn = true;
 
 // --- портреты героев ---
-$('heroGrid').innerHTML = ALL_HEROES.map(h =>
-  `<div class="hcard" data-h="${h}"><img src="${IMG[h]}" alt="${h}" loading="lazy"><span>${h}</span></div>`
-).join('');
+$('heroGrid').innerHTML = ALL_HEROES.map(h => {
+  const media = IMG[h]
+    ? `<img src="${IMG[h]}" alt="${h}" loading="lazy">`
+    : `<div class="noimg">ищу изображение</div>`;
+  return `<div class="hcard" data-h="${h}">${media}<span>${h}</span></div>`;
+}).join('');
 
 document.querySelectorAll('#heroGrid .hcard').forEach(c => {
   c.onclick = () => {
