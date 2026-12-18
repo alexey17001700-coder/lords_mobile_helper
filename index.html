@@ -341,6 +341,22 @@
   .panel:hover { border-color: rgba(224,182,74,.65); box-shadow: 0 10px 30px rgba(0,0,0,.65), 0 0 30px rgba(224,182,74,.14) inset; }
   .hero-head { animation: fadeUp .4s ease both; }
   h1 { animation: glowPulse 3.5s ease-in-out infinite; }
+  /* появление портретов и карточек «каскадом» */
+  .portraits .portrait { animation: fadeUp .32s ease both; }
+  .portraits .portrait:nth-child(1) { animation-delay: .02s; }
+  .portraits .portrait:nth-child(2) { animation-delay: .06s; }
+  .portraits .portrait:nth-child(3) { animation-delay: .10s; }
+  .portraits .portrait:nth-child(4) { animation-delay: .14s; }
+  .portraits .portrait:nth-child(5) { animation-delay: .18s; }
+  .portraits .portrait:nth-child(6) { animation-delay: .22s; }
+  .portraits .portrait:nth-child(7) { animation-delay: .26s; }
+  .portraits .portrait:nth-child(8) { animation-delay: .30s; }
+  .hcard { animation: fadeUp .28s ease both; }
+  .tcard { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease; }
+  .tcard:hover { transform: translateY(-3px); border-color: #c9a227; }
+  .calc tr { transition: background .18s ease; }
+  .calc tr:hover td { background: rgba(44,38,74,.85); }
+  .calc tr.best:hover td { background: rgba(224,182,74,.28); }
 
   /* легенда групп */
   .legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 2px 0 8px; font-size: 10px; letter-spacing: .5px; }
