@@ -835,7 +835,9 @@ $('btnGo').onclick = () => {
     armyHp: num('armyHp'),
     task: $('task').value,
     leader: $('leader').value,
-    mtype: $('mtype').value
+    mtype: $('mtype').value,
+    nestLv: parseInt($('nestLv').value) || 1,
+    talents: Object.keys(talents).filter(k => talents[k])
   };
   $('result').innerHTML = build(p);
   $('screen1').style.display = 'none';
