@@ -565,6 +565,15 @@ const FAMILIARS = [
 /* ===== ЛОГИКА ===== */
 
 const $ = id => document.getElementById(id);
+
+// --- заглушка вместо ненайденной картинки ---
+function imgFail(el) {
+  const d = document.createElement('div');
+  d.className = 'noimg';
+  d.textContent = 'ищу изображение';
+  el.replaceWith(d);
+}
+
 let heroes = {};                 // выбранные герои
 let fams = {};                   // выбранные фамильяры (по имени)
 let leaderOn = true;
