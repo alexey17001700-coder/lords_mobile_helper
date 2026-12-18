@@ -897,6 +897,8 @@ function build(p) {
       <div class="big">${strongest.icon} ${strongest.name}</div>
       <ul><li>Считаю по твоим данным: тир, ATK%, армейские бусты, грейд сета.</li>
       <li>Без данных о лидере — иди тем типом, который у тебя <b>сильнее всего</b>.</li></ul></div>`;
+
+      h += phalanxBlock(strongest.t);
     } else {
       const need = TROOP[p.leader].beatenBy;   // чем бить
       const needT = TROOP[need];
