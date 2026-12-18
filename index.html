@@ -857,8 +857,13 @@ $('btnBack').onclick = () => {
 function famBonus() {
   let b = { atk: 0, def: 0, hp: 0, army: 0 };
   FAMILIARS.forEach(f => {
-    if (!fams[f.n] || !f.b) return;
-    b[f.b] += (f.b === 'army' ? 5 : 8);
+    if (!fams[f.n]) return;
+    const d = FAM_DATA[f.n]; if (!d) return;
+    const add = d.t === 'army' ? 5 : 8;
+    if (d.e === 'atk') b.atk += add;
+    else if (d.e === 'hp') b.hp += add;
+    else if (d.e === 'def' || d.e === 'shield') b.def += add;
+    else if (d.t === 'army') b.army += 5;   // универсальный урон/стан/дебаф армии
   });
   b.atk  = Math.min(b.atk, 30);
   b.def  = Math.min(b.def, 30);
