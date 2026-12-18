@@ -1077,13 +1077,17 @@ function pickFamiliars(needType, enemyType) {
   };
 }
 
-function calcTable(p) {
+function calcTable(p, enemyType) {
   const rows = ['infantry', 'ranged', 'cavalry'].map(t => ({
     t: t, name: TROOP[t].name, icon: TROOP[t].icon,
-    pw: power(t, p), tg: tough(t, p)
+    pw: power(t, p), tg: tough(t, p),
+    cnt: (p.cnt && p.cnt[t]) || 0,
+    mw: might(t, p, enemyType)
   }));
   const max = Math.max(...rows.map(r => r.pw)) || 1;
   rows.forEach(r => r.pct = Math.round(r.pw / max * 100));
+  const maxM = Math.max(...rows.map(r => r.mw)) || 1;
+  rows.forEach(r => r.mpct = Math.round(r.mw / maxM * 100));
   return rows;
 }
 
