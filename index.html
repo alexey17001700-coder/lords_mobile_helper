@@ -1200,7 +1200,7 @@ function pickFamiliars(needType, enemyType) {
 function calcTable(p, enemyType) {
   const rows = ['infantry', 'ranged', 'cavalry'].map(t => ({
     t: t, name: TROOP[t].name, icon: TROOP[t].icon,
-    pw: power(t, p), tg: tough(t, p),
+    pw: power(t, p),
     cnt: (p.cnt && p.cnt[t]) || 0,
     mw: might(t, p, enemyType)
   }));
