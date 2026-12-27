@@ -1573,7 +1573,7 @@ function build(p) {
       }
 
       h += `<div class="box"><h3>📋 Рекомендованный состав на Lv${lv} (✅ вики)</h3>`;
-      h += `<ul><li><b>Free:</b> ${freeList.join(', ') || '—'}</li><li><b>Paid:</b> ${paidList.join(', ') || '—'}</li></ul>`;
+      h += `<ul><li><b>Free:</b> ${freeList.join(', ') || '—'}</li><li><b>Paid:</b> ${paidList.join(', ') || '⚠️ на вики для этого уровня не указан'}</li></ul>`;
       h += portraits(rec);
       h += `</div>`;
     }
