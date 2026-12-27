@@ -1537,7 +1537,7 @@ function build(p) {
       const cls = md.c;
       const freeList = (mline(md.f, lv) || '').split(',').map(s => s.trim()).filter(Boolean);
       const paidList = (mline(md.p, lv) || '').split(',').map(s => s.trim()).filter(Boolean);
-      const rec = freeList.concat(paidList);
+      const rec = freeList.concat(paidList).filter((x, i, a) => a.indexOf(x) === i);
 
       const mimg = MON_IMG[p.monster];
       h += `<div class="box gold"><h3>🐉 ${p.monster} — Lv ${lv}</h3>
