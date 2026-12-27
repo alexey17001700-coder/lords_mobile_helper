@@ -1362,8 +1362,11 @@ function build(p) {
   const needType = p.task === 'darknest'
     ? (p.leader !== 'unknown' ? TROOP[p.leader].beatenBy : p.main)
     : p.main;
-  const rows = calcTable(p, needType);
-  const strongest = rows.slice().sort((a, b) => b.pw - a.pw)[0];
+  // Бонус контры считается от типа ВРАГА (а не от контры!). Для бастиона с известным лидером — тип лидера
+  const enemyType = (p.task === 'darknest' && p.leader !== 'unknown') ? p.leader : null;
+  const rows = calcTable(p, enemyType);
+  const mval = r => (r.mw > 0 ? r.mw : r.pw);
+  const strongest = rows.slice().sort((a, b) => mval(b) - mval(a))[0];
 
   /* ---------- БАСТИОН ---------- */
   if (p.task === 'darknest') {
