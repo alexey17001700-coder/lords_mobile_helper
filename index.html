@@ -1149,15 +1149,7 @@ function power(type, p) {
   return tierMult * gearAtk * (1 + atkPct / 100) * (1 + armyPct / 100);
 }
 
-// Живучесть: тир × грейд(если лидер и сет на DEF/HP) × (1+DEF%) × (1+HP%)
-function tough(type, p) {
-  const fb = famBonus();
-  const tierMult = TIER_MULT[p.tier];
-  const gearDef  = (p.leaderOn && (p.gear === 'def' || p.gear === 'hp' || p.gear === 'mix')) ? GEAR_MULT[p.grade] : 1;
-  const defPct   = p.def + fb.def + p.armyDef;
-  const hpPct    = p.hp  + fb.hp  + p.armyHp;
-  return tierMult * gearDef * (1 + defPct / 100) * (1 + hpPct / 100);
-}
+// (удалено) tough() — живучесть считалась, но нигде не выводилась
 
 // Мощь отряда: сколько войск × сила типа × бонус контры (⚠️ оценка, не формула игры)
 function might(type, p, enemyType) {
