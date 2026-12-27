@@ -1138,7 +1138,7 @@ function famBonus() {
     if (d.e === 'atk') b.atk += add;
     else if (d.e === 'hp') b.hp += add;
     else if (d.e === 'def' || d.e === 'shield') b.def += add;
-    else if (d.t === 'army') b.army += 5;   // универсальный урон/стан/дебаф армии
+    else if (d.t === 'army' && d.e !== 'debuff') b.army += 5;   // универсальный урон/стан (дебаффы армию НЕ усиливают)
   });
   b.atk  = Math.min(b.atk, 30);
   b.def  = Math.min(b.def, 30);
