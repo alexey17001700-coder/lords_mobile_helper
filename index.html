@@ -1554,7 +1554,9 @@ function build(p) {
 
       const mineRec = rec.filter(x => heroes[x]);
       const sameCls = ALL_HEROES.filter(x => heroes[x] && HERO_CLASS[x] === cls && mineRec.indexOf(x) < 0);
-      const squad = mineRec.concat(sameCls).slice(0, 5);
+      // Класс известен не у всех героев (HERO_CLASS) — такие идут в последнюю замену, а не пропадают
+      const noCls = ALL_HEROES.filter(x => heroes[x] && !HERO_CLASS[x] && mineRec.indexOf(x) < 0 && sameCls.indexOf(x) < 0);
+      const squad = mineRec.concat(sameCls, noCls).slice(0, 5);
 
       if (squad.length) {
         h += `<div class="box gold"><h3>🦸 Твой отряд на ${p.monster} Lv${lv}</h3>
