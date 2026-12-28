@@ -1141,14 +1141,57 @@ function famBonus() {
   return b;
 }
 
-// Сила типа войск: тир × грейд(если лидер) × (1+ATK%) × (1+Army ATK%)
-function power(type, p) {
+// Читает галочки тиров и количество
+function readTiers() {
+  const o = {};
+  document.querySelectorAll('.tierChk').forEach(c => {
+    if (!c.checked) return;
+    const t = c.dataset.t;
+    const inp = document.querySelector('.tierCnt[data-t="' + t + '"]');
+    o[t] = Math.max(0, parseInt(inp && inp.value) || 0);
+  });
+  return o;
+}
+
+// Сила 1 юнита: тир × грейд(если лидер) × (1+ATK%) × (1+Army ATK%)
+function powerTier(type, p, tier) {
   const fb = famBonus();
-  const tierMult = TIER_MULT[p.tier];
+  const tierMult = TIER_MULT[tier] || 1;
   const gearAtk  = (p.leaderOn && (p.gear === 'atk' || p.gear === 'mix')) ? GEAR_MULT[p.grade] : 1;
   const atkPct   = p.atk[type] + fb.atk;
   const armyPct  = p.armyAtk + fb.army;
   return tierMult * gearAtk * (1 + atkPct / 100) * (1 + armyPct / 100);
+}
+function power(type, p) { return powerTier(type, p, p.tier); }
+
+// Тиры с количеством (только отмеченные и > 0)
+function tierList(p) {
+  const t = p.tiers || {};
+  return Object.keys(t).map(k => ({ tier: parseInt(k), cnt: t[k] || 0 })).filter(x => x.cnt > 0);
+}
+
+// Доля типа в общей армии (по полям «сколько натренировано по типам»)
+function typeShare(p, type) {
+  const c = p.cnt || {};
+  const sum = (c.infantry || 0) + (c.ranged || 0) + (c.cavalry || 0);
+  return sum ? (c[type] || 0) / sum : 0;
+}
+
+// Сколько войск этого типа (с учётом тиров)
+function typeCount(p, type) {
+  const tl = tierList(p);
+  if (tl.length) {
+    const total = tl.reduce((s, x) => s + x.cnt, 0);
+    return Math.round(total * typeShare(p, type));
+  }
+  return (p.cnt && p.cnt[type]) || 0;
+}
+
+// Текст «какие тиры и сколько»
+function tierText(p) {
+  const tl = tierList(p);
+  if (!tl.length) return 'T' + p.tier;
+  return tl.map(x => 'T' + x.tier + ' (' + x.cnt.toLocaleString('ru-RU') + ')').join(' · ');
 }
 
 // (удалено) tough() — живучесть считалась, но нигде не выводилась
