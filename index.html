@@ -1079,7 +1079,7 @@ $('btnGo').onclick = () => {
   const num = id => Math.max(0, parseInt($(id).value) || 0);
   const p = {
     castle: parseInt($('castle').value) || 1,
-    main: $('mainTroop').value,
+    main: (() => { const c = { infantry: num('cntInf'), ranged: num('cntRan'), cavalry: num('cntCav') }; const k = Object.keys(c).sort((a, b) => c[b] - c[a]); return c[k[0]] > 0 ? k[0] : 'infantry'; })(),
     tier: (() => { const t = readTiers(); const k = Object.keys(t).map(Number); return k.length ? Math.max(...k) : 1; })(),
     tiers: readTiers(),
     grade: $('grade').value,
