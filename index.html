@@ -1110,15 +1110,33 @@ document.querySelectorAll('#leaderChips .chip').forEach(chip => {
 });
 
 // --- карточки фамильяров (с картинками) ---
+// Цвета фамильяров (6): серый / зелёный / синий / фиолетовый / золотой / оранжевый
+const FCOL = ['gray', 'green', 'blue', 'purple', 'gold', 'orange'];
+const FCOL_RU = { gray: 'Серый', green: 'Зелёный', blue: 'Синий', purple: 'Фиолетовый', gold: 'Золотой', orange: 'Оранжевый' };
+
 $('famGrid').innerHTML = FAMILIARS.map(f =>
-  `<div class="hcard g-fam" data-f="${f.n}" title="${f.tal}">${f.img ? `<img src="${f.img}" alt="${f.n}" loading="lazy" onerror="imgFail(this)">` : `<div class="noimg">ищу изображение</div>`}<span>${f.n}</span></div>`
+  `<div class="hcard g-fam" data-f="${f.n}" title="${f.tal}">${f.img ? `<img src="${f.img}" alt="${f.n}" loading="lazy" onerror="imgFail(this)">` : `<div class="noimg">ищу изображение</div>`}<span>${f.n}</span><div class="fmeta"><i class="fdot" data-c="gray" title="Цвет: Серый"></i><input class="flv" type="number" min="1" max="60" value="1" title="Уровень фамильяра"></div></div>`
 ).join('');
 
 document.querySelectorAll('#famGrid .hcard').forEach(c => {
-  c.onclick = () => {
-    const n = c.dataset.f;
-    fams[n] = !fams[n];
-    c.classList.toggle('on', fams[n]);
+  const n = c.dataset.f;
+  c.onclick = (e) => {
+    if (e.target.classList.contains('fdot') || e.target.classList.contains('flv')) return;
+    if (fams[n]) delete fams[n]; else fams[n] = { c: 'gray', lv: 1 };
+    c.classList.toggle('on', !!fams[n]);
+  };
+  const dot = c.querySelector('.fdot');
+  dot.onclick = (e) => {
+    e.stopPropagation();
+    if (!fams[n]) return;
+    fams[n].c = FCOL[(FCOL.indexOf(fams[n].c) + 1) % FCOL.length];
+    dot.dataset.c = fams[n].c;
+    dot.title = 'Цвет: ' + FCOL_RU[fams[n].c];
+  };
+  const lv = c.querySelector('.flv');
+  lv.oninput = () => {
+    if (!fams[n]) return;
+    fams[n].lv = Math.max(1, Math.min(60, parseInt(lv.value) || 1));
   };
 });
 
