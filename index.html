@@ -1119,7 +1119,7 @@ $('btnGo').onclick = () => {
     armyDef: num('armyDef'),
     armyHp: num('armyHp'),
     armySize: num('armySize'),
-    cnt: { infantry: num('cntInf'), ranged: num('cntRan'), cavalry: num('cntCav') },
+    cnt: (() => { const a = readArmy(); const c = { infantry: 0, ranged: 0, cavalry: 0 }; ['infantry', 'ranged', 'cavalry'].forEach(ty => { const m = a[ty] || {}; Object.keys(m).forEach(t => { c[ty] += m[t]; }); }); return c; })(),
     counterBonus: (parseInt($('counterBonus').value) || 150) / 100,
     task: $('task').value,
     leader: $('leader').value,
