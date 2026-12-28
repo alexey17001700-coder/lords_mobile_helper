@@ -1269,16 +1269,24 @@ $('btnBack').onclick = () => {
 /* ===== РАСЧЁТ ===== */
 
 // Бонус фамильяров (⚠️ оценка)
+// ⚠️ ОЦЕНКА: цвет и уровень фамильяра усиливают его бонус
+const FCOL_MULT = { gray: 1.0, green: 1.15, blue: 1.3, purple: 1.5, gold: 1.75, orange: 2.0 };
+
 function famBonus() {
   let b = { atk: 0, def: 0, hp: 0, army: 0 };
   FAMILIARS.forEach(f => {
-    if (!fams[f.n]) return;
+    const st = fams[f.n];
+    if (!st) return;
     const d = FAM_DATA[f.n]; if (!d) return;
-    const add = d.t === 'army' ? 5 : 8;
+    // цвет и уровень (если не заданы — серый, ур. 1)
+    const col = (typeof st === 'object' && st.c) ? st.c : 'gray';
+    const lv  = (typeof st === 'object' && st.lv) ? Math.max(1, Math.min(60, st.lv)) : 1;
+    const mult = (FCOL_MULT[col] || 1) * (0.5 + 0.5 * lv / 60);
+    const add = (d.t === 'army' ? 5 : 8) * mult;
     if (d.e === 'atk') b.atk += add;
     else if (d.e === 'hp') b.hp += add;
     else if (d.e === 'def' || d.e === 'shield') b.def += add;
-    else if (d.t === 'army' && d.e !== 'debuff') b.army += 5;   // универсальный урон/стан (дебаффы армию НЕ усиливают)
+    else if (d.t === 'army' && d.e !== 'debuff') b.army += 5 * mult;   // универсальный урон/стан (дебаффы армию НЕ усиливают)
   });
   b.atk  = Math.min(b.atk, 30);
   b.def  = Math.min(b.def, 30);
