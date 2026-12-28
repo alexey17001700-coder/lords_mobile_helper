@@ -1198,10 +1198,16 @@ function tierText(p) {
 
 // Мощь отряда: сколько войск × сила типа × бонус контры (⚠️ оценка, не формула игры)
 function might(type, p, enemyType) {
-  const cnt = (p.cnt && p.cnt[type]) || 0;
   const isCounter = enemyType && TROOP[enemyType] && TROOP[enemyType].beatenBy === type;
   const cb = isCounter ? (p.counterBonus || 1.5) : 1;
-  return cnt * power(type, p) * cb;
+  const tl = tierList(p);
+  if (tl.length) {
+    const share = typeShare(p, type);
+    let total = 0;
+    tl.forEach(x => { total += x.cnt * share * powerTier(type, p, x.tier); });
+    return total * cb;
+  }
+  return ((p.cnt && p.cnt[type]) || 0) * power(type, p) * cb;
 }
 
 // Хватает ли войск нужного типа (⚠️ логика)
