@@ -1193,7 +1193,7 @@ function goStep(n) {
   window.scrollTo(0, 0);
 }
 // ===== ПОД-ЭКРАНЫ ШАГА 1 =====
-const SUBS = ['sub1', 'sub2', 'sub3', 'sub4', 'sub5', 'sub6'];
+const SUBS = ['sub1', 'subArmy', 'subGear', 'sub2', 'sub3', 'sub4', 'sub5', 'sub6'];
 function goSub(n) {
   SUBS.forEach((id, i) => { const e = $(id); if (e) e.classList.toggle('on', i + 1 === n); });
   window.scrollTo(0, 0);
