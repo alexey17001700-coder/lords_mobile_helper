@@ -307,8 +307,19 @@
 
   /* ===== ШАГИ ВИЗАРДА ===== */
   .step { display: none; }
-.sub { display: none; }
-.sub.on { display: block; }
+.step .sub { display: none; }
+.step .sub.on { display: block; }
+  /* ===== ЦВЕТ И УРОВЕНЬ ФАМИЛЬЯРА ===== */
+  .fmeta { display: none; gap: 4px; align-items: center; justify-content: center; margin-top: 5px; }
+  .hcard.on .fmeta { display: flex; }
+  .fdot { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(240,193,75,.75); cursor: pointer; flex: 0 0 auto; }
+  .fdot[data-c="gray"] { background: #8b8b8b; }
+  .fdot[data-c="green"] { background: #4caf50; }
+  .fdot[data-c="blue"] { background: #3d8bfd; }
+  .fdot[data-c="purple"] { background: #9c4dcc; }
+  .fdot[data-c="gold"] { background: #f0c14b; }
+  .fdot[data-c="orange"] { background: #ff8c1a; }
+  .flv { width: 42px; font-size: 11px; padding: 2px 4px; border-radius: 8px; border: 1px solid rgba(107,86,32,.7); background: rgba(20,18,40,.85); color: #f5e6c8; text-align: center; }
   .step.on { display: block; }
   .stepbar { display: flex; gap: 6px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
   .stepbar div {
