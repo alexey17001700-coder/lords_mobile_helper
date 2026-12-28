@@ -433,14 +433,15 @@
         <option value="cavalry">🐎 Кавалерия (Cavalry)</option>
       </select>
 
-      <label>Максимальный тир твоих войск</label>
-      <select id="tier">
-        <option value="1">T1</option>
-        <option value="2">T2</option>
-        <option value="3">T3</option>
-        <option value="4">T4</option>
-        <option value="5">T5</option>
-      </select>
+      <label>Какие тиры войск у тебя есть — галочки и количество</label>
+      <div id="tierBox" style="display:grid;gap:8px">
+        <div style="display:flex;align-items:center;gap:10px"><label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;min-width:78px"><input type="checkbox" class="tierChk" data-t="1" checked> T1</label><input type="number" class="tierCnt" data-t="1" value="0" min="0" max="5000000" placeholder="сколько T1"></div>
+        <div style="display:flex;align-items:center;gap:10px"><label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;min-width:78px"><input type="checkbox" class="tierChk" data-t="2" checked> T2</label><input type="number" class="tierCnt" data-t="2" value="0" min="0" max="5000000" placeholder="сколько T2"></div>
+        <div style="display:flex;align-items:center;gap:10px"><label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;min-width:78px"><input type="checkbox" class="tierChk" data-t="3" checked> T3</label><input type="number" class="tierCnt" data-t="3" value="0" min="0" max="5000000" placeholder="сколько T3"></div>
+        <div style="display:flex;align-items:center;gap:10px"><label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;min-width:78px"><input type="checkbox" class="tierChk" data-t="4" checked> T4</label><input type="number" class="tierCnt" data-t="4" value="100000" min="0" max="5000000" placeholder="сколько T4"></div>
+        <div style="display:flex;align-items:center;gap:10px"><label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;min-width:78px"><input type="checkbox" class="tierChk" data-t="5"> T5</label><input type="number" class="tierCnt" data-t="5" value="0" min="0" max="5000000" placeholder="сколько T5"></div>
+      </div>
+      <ul style="margin-top:6px"><li style="font-size:11px;color:#a99a72">Отметь только те тиры, что у тебя есть, и впиши количество. Сила 1 юнита: T1=×1, T2=×2, T3=×3, T4=×4.5, T5=×6 <span class="tag ok">✅ вики</span></li></ul>
 
       <label>Грейд (цвет) твоей экипировки</label>
       <select id="grade">
