@@ -1469,7 +1469,7 @@ function build(p) {
           <ul>
             <li>Натренировано мало <b>${needT.name.toLowerCase()}</b> — на полное ралли не хватит.</li>
             <li>Вариант 1: <b>дотренируй</b> ${needT.name.toLowerCase()} до размера армии.</li>
-            <li>Вариант 2: зайди <b>${strongest.name.toLowerCase()}</b> — у тебя там ${p.cnt[strongest.t].toLocaleString('ru')} войск.</li>
+            <li>Вариант 2: зайди <b>${strongest.name.toLowerCase()}</b> — у тебя там ${typeCount(p, strongest.t).toLocaleString('ru')} войск.</li>
             <li>Вариант 3: собери ралли — союзники добавят свои войска.</li>
           </ul></div>`;
         }
