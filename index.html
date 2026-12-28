@@ -1882,7 +1882,7 @@ function build(p) {
     <li>Экипировка: <b>${gradeName}</b>, заточка <b>${ {atk:'ATK',def:'DEF',hp:'HP',mix:'смешанная'}[p.gear] }</b> · Лидер: <b>${p.leaderOn ? 'задеплоен' : 'НЕ задеплоен'}</b></li>
     <li>ATK%: 🛡 ${p.atk.infantry}% · 🏹 ${p.atk.ranged}% · 🐎 ${p.atk.cavalry}%</li>
     <li>DEF ${p.def}% · HP ${p.hp}% · Army ATK ${p.armyAtk}% / DEF ${p.armyDef}% / HP ${p.armyHp}%</li>
-    <li>Фамильяры: <b>${Object.keys(fams).filter(k => fams[k]).join(', ') || 'не отмечены'}</b></li>
+    <li>Фамильяры: <b>${Object.keys(fams).filter(k => fams[k]).map(k => `${k} (${FCOL_RU[fams[k].c] || '—'}, ур. ${fams[k].lv || 1})`).join(', ') || 'не отмечены'}</b></li>
   </ul></div>`;
 
   h += `<div class="box"><h3>⚠️ Честно про источники</h3><ul>
