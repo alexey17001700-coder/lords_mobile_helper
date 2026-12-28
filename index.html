@@ -1149,6 +1149,32 @@ function goStep(n) {
   });
   window.scrollTo(0, 0);
 }
+// ===== ПОД-ЭКРАНЫ ШАГА 1 =====
+const SUBS = ['sub1', 'sub2', 'sub3', 'sub4', 'sub5', 'sub6'];
+function goSub(n) {
+  SUBS.forEach((id, i) => { const e = $(id); if (e) e.classList.toggle('on', i + 1 === n); });
+  window.scrollTo(0, 0);
+}
+SUBS.forEach((id, i) => {
+  const e = $(id); if (!e) return;
+  const nav = document.createElement('div');
+  nav.className = 'nav';
+  if (i > 0) {
+    const b = document.createElement('button');
+    b.className = 'prev'; b.textContent = '◀ НАЗАД';
+    b.onclick = () => goSub(i);
+    nav.appendChild(b);
+  }
+  if (i < SUBS.length - 1) {
+    const b = document.createElement('button');
+    b.className = 'next'; b.textContent = 'ДАЛЕЕ ▶';
+    b.onclick = () => goSub(i + 2);
+    nav.appendChild(b);
+  }
+  if (nav.children.length) e.appendChild(nav);
+});
+goSub(1);
+
 $('toStep2').onclick = () => goStep(2);
 $('toStep3').onclick = () => goStep(3);
 $('backStep1').onclick = () => goStep(1);
