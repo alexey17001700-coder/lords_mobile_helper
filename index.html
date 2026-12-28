@@ -1142,6 +1142,14 @@ $('backStep1').onclick = () => goStep(1);
 $('backStep2').onclick = () => goStep(2);
 document.querySelectorAll('#stepbar div').forEach(d => d.onclick = () => goStep(parseInt(d.dataset.s)));
 
+// ===== ЭКРАН ПРИВЕТСТВИЯ =====
+$('btnHow').onclick = () => $('howto').classList.toggle('on');
+$('btnStart').onclick = () => {
+  $('screen0').style.display = 'none';
+  $('screen1').style.display = 'block';
+  window.scrollTo(0, 0);
+};
+
 // --- показать нужный доп. вопрос ---
 $('task').onchange = () => {
   const t = $('task').value;
