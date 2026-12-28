@@ -1147,6 +1147,7 @@ function goStep(n) {
     d.classList.toggle('on', s === n);
     d.classList.toggle('done', s < n);
   });
+  if (n === 1 && typeof goSub === 'function') goSub(1);
   window.scrollTo(0, 0);
 }
 // ===== ПОД-ЭКРАНЫ ШАГА 1 =====
