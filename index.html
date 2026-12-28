@@ -1087,7 +1087,8 @@ $('btnGo').onclick = () => {
   const p = {
     castle: parseInt($('castle').value) || 1,
     main: $('mainTroop').value,
-    tier: parseInt($('tier').value),
+    tier: (() => { const t = readTiers(); const k = Object.keys(t).map(Number); return k.length ? Math.max(...k) : 1; })(),
+    tiers: readTiers(),
     grade: $('grade').value,
     gear: $('gear').value,
     leaderOn: leaderOn,
