@@ -1212,7 +1212,7 @@ function might(type, p, enemyType) {
 
 // Хватает ли войск нужного типа (⚠️ логика)
 function countCheck(p, need) {
-  const cnt = (p.cnt && p.cnt[need]) || 0;
+  const cnt = typeCount(p, need);
   const size = p.armySize || 0;
   const share = size ? Math.round(cnt / size * 100) : 0;
   return { cnt: cnt, size: size, share: share, enough: size ? cnt >= size * 0.5 : true };
