@@ -1252,7 +1252,7 @@ function calcTable(p, enemyType) {
   const rows = ['infantry', 'ranged', 'cavalry'].map(t => ({
     t: t, name: TROOP[t].name, icon: TROOP[t].icon,
     pw: power(t, p),
-    cnt: (p.cnt && p.cnt[t]) || 0,
+    cnt: typeCount(p, t),
     mw: might(t, p, enemyType)
   }));
   const max = Math.max(...rows.map(r => r.pw)) || 1;
