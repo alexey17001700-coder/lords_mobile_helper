@@ -1721,7 +1721,7 @@ function build(p) {
   /* ---------- ОБЩЕЕ ---------- */
   const gradeName = { common:'Common', uncommon:'Uncommon', rare:'Rare', epic:'Epic', legendary:'Legendary', mythic:'Mythic', tempered:'Tempered' }[p.grade];
   h += `<div class="box"><h3>📌 Твои данные</h3><ul>
-    <li>Замок: <b>${p.castle}</b> · Основные войска: <b>${TROOP[p.main].name}</b> · Тир: <b>T${p.tier}</b></li>
+    <li>Замок: <b>${p.castle}</b> · Основные войска: <b>${TROOP[p.main].name}</b> · Тиры: <b>${tierText(p)}</b></li>
     <li>Экипировка: <b>${gradeName}</b>, заточка <b>${ {atk:'ATK',def:'DEF',hp:'HP',mix:'смешанная'}[p.gear] }</b> · Лидер: <b>${p.leaderOn ? 'задеплоен' : 'НЕ задеплоен'}</b></li>
     <li>ATK%: 🛡 ${p.atk.infantry}% · 🏹 ${p.atk.ranged}% · 🐎 ${p.atk.cavalry}%</li>
     <li>DEF ${p.def}% · HP ${p.hp}% · Army ATK ${p.armyAtk}% / DEF ${p.armyDef}% / HP ${p.armyHp}%</li>
