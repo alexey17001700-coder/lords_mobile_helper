@@ -1161,14 +1161,22 @@ function famBonus() {
   return b;
 }
 
-// Читает галочки тиров и количество
+// Читает таблицу «тип × тир» → { infantry:{1:..}, ranged:{...}, cavalry:{...} }
+function readArmy() {
+  const o = { infantry: {}, ranged: {}, cavalry: {} };
+  document.querySelectorAll('.tc').forEach(i => {
+    const ty = i.dataset.ty, t = i.dataset.t;
+    const v = Math.max(0, parseInt(i.value) || 0);
+    if (v > 0) o[ty][t] = v;
+  });
+  return o;
+}
+
+// Сводка по тирам (сумма по всем типам) — для максимального тира
 function readTiers() {
-  const o = {};
-  document.querySelectorAll('.tierChk').forEach(c => {
-    if (!c.checked) return;
-    const t = c.dataset.t;
-    const inp = document.querySelector('.tierCnt[data-t="' + t + '"]');
-    o[t] = Math.max(0, parseInt(inp && inp.value) || 0);
+  const a = readArmy(), o = {};
+  ['infantry', 'ranged', 'cavalry'].forEach(ty => {
+    Object.keys(a[ty]).forEach(t => { o[t] = (o[t] || 0) + a[ty][t]; });
   });
   return o;
 }
@@ -1184,34 +1192,41 @@ function powerTier(type, p, tier) {
 }
 function power(type, p) { return powerTier(type, p, p.tier); }
 
-// Тиры с количеством (только отмеченные и > 0)
+// Тиры с количеством (сумма по типам)
 function tierList(p) {
-  const t = p.tiers || {};
+  const t = readTiers();
   return Object.keys(t).map(k => ({ tier: parseInt(k), cnt: t[k] || 0 })).filter(x => x.cnt > 0);
 }
 
-// Доля типа в общей армии (по полям «сколько натренировано по типам»)
-function typeShare(p, type) {
-  const c = p.cnt || {};
-  const sum = (c.infantry || 0) + (c.ranged || 0) + (c.cavalry || 0);
-  return sum ? (c[type] || 0) / sum : 0;
-}
-
-// Сколько войск этого типа (с учётом тиров)
+// Сколько войск этого типа (сумма по всем тирам)
 function typeCount(p, type) {
-  const tl = tierList(p);
-  if (tl.length) {
-    const total = tl.reduce((s, x) => s + x.cnt, 0);
-    return Math.round(total * typeShare(p, type));
-  }
-  return (p.cnt && p.cnt[type]) || 0;
+  const m = readArmy()[type] || {};
+  return Object.keys(m).reduce((s, t) => s + m[t], 0);
 }
 
-// Текст «какие тиры и сколько»
-function tierText(p) {
-  const tl = tierList(p);
-  if (!tl.length) return 'T' + p.tier;
-  return tl.map(x => 'T' + x.tier + ' (' + x.cnt.toLocaleString('ru-RU') + ')').join(' · ');
+// Доля типа в общей армии
+function typeShare(p, type) {
+  const a = readArmy();
+  let sum = 0;
+  ['infantry', 'ranged', 'cavalry'].forEach(ty => {
+    const m = a[ty] || {};
+    Object.keys(m).forEach(t => { sum += m[t]; });
+  });
+  return sum ? typeCount(p, type) / sum : 0;
+}
+
+// Текст «какие тиры и сколько» (для типа, либо по всем)
+function tierText(p, type) {
+  const a = readArmy();
+  const types = type ? [type] : ['infantry', 'ranged', 'cavalry'];
+  const parts = [];
+  types.forEach(ty => {
+    const m = a[ty] || {};
+    Object.keys(m).map(Number).sort((x, y) => x - y).forEach(t => {
+      parts.push('T' + t + ' (' + m[t].toLocaleString('ru-RU') + ')');
+    });
+  });
+  return parts.length ? parts.join(' · ') : 'T' + p.tier;
 }
 
 // (удалено) tough() — живучесть считалась, но нигде не выводилась
@@ -1220,14 +1235,10 @@ function tierText(p) {
 function might(type, p, enemyType) {
   const isCounter = enemyType && TROOP[enemyType] && TROOP[enemyType].beatenBy === type;
   const cb = isCounter ? (p.counterBonus || 1.5) : 1;
-  const tl = tierList(p);
-  if (tl.length) {
-    const share = typeShare(p, type);
-    let total = 0;
-    tl.forEach(x => { total += x.cnt * share * powerTier(type, p, x.tier); });
-    return total * cb;
-  }
-  return ((p.cnt && p.cnt[type]) || 0) * power(type, p) * cb;
+  const m = readArmy()[type] || {};
+  let total = 0;
+  Object.keys(m).forEach(t => { total += m[t] * powerTier(type, p, parseInt(t)); });
+  return total * cb;
 }
 
 // Хватает ли войск нужного типа (⚠️ логика)
